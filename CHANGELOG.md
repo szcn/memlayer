@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- README Quick start: each option is a collapsible box (closed by default) with numbered,
+  copyable steps under the overview diagram.
+
 ## [0.2.0] - 2026-12-25
 
 First public release.

@@ -112,8 +112,110 @@ Records stay in `<project>/.memlayer/`, git-ignored.
 
 <p align="center"><img src="docs/assets/quickstart.svg" alt="Two ways in. Option A, Claude Code plugin, for you: build the package, add the local marketplace, install memlayer@szcn, run /memlayer:setup; memory is on by default. Option B, project install, for a team: clone, run install.py on the project, each person runs memory.py on, then index. Both use the same engine and data root." width="900"></p>
 
-There are two ways to use it. Both run the same engine on the same data root, so a project can
-move from one to the other without touching its records.
+Two ways in. Both run the same engine on the same data root, so a project can switch from one
+to the other without touching its records. Open the one you want; every command has a copy button.
+
+<details>
+<summary><b>A · Claude Code plugin</b> · for you · memory on by default · ships its own Python + SQLite</summary>
+
+<br>
+
+**1 · Clone and build** (shell, once per version; writes `dist/szcn/`)
+
+```bash
+git clone https://github.com/szcn/memlayer.git
+cd memlayer
+python3 scripts/build_plugin.py
+```
+
+**2 · Add the marketplace** (in Claude Code)
+
+```text
+/plugin marketplace add /absolute/path/to/memlayer/dist/szcn
+```
+
+**3 · Install**
+
+```text
+/plugin install memlayer@szcn
+```
+
+**4 · Set up**
+
+```text
+/memlayer:setup
+```
+
+The build needs any Python 3.9+ on the build machine only. It fetches a pinned CPython runtime
+(python-build-standalone, checked by size and SHA-256) unless you pass `--no-runtime`.
+From a shell, steps 2 and 3 are `claude plugin marketplace add <path>` and
+`claude plugin install memlayer@szcn`. To try it for one session without installing anything:
+
+```bash
+claude --plugin-dir /absolute/path/to/memlayer/dist/szcn/plugins/memlayer
+```
+
+> [!TIP]
+> **Skip the build:** the [latest release](https://github.com/szcn/memlayer/releases/latest)
+> carries the same package prebuilt for macOS on Apple Silicon. Extract it
+> (`tar -xzf memlayer-*-macos-arm64.tar.gz` gives `./szcn/`) and use that folder in step 2.
+> Building from a clone is the tested path; a browser-downloaded archive is not tested yet
+> (Gatekeeper and code signing are unchecked).
+
+> [!NOTE]
+> Installing straight from GitHub (`/plugin marketplace add szcn/memlayer`) is **not available
+> yet**: the marketplace manifest points to a package on your machine.
+
+Commands, profiles, update and removal: [`docs/plugin.md`](docs/plugin.md).
+
+</details>
+
+<details>
+<summary><b>B · Project install</b> · for a team · off until each person turns it on · needs Python 3.9+ with FTS5</summary>
+
+<br>
+
+**1 · Clone** (shell)
+
+```bash
+git clone https://github.com/szcn/memlayer.git ~/src/memlayer
+```
+
+**2 · Install into the project** (also updates an existing install)
+
+```bash
+python3 ~/src/memlayer/install.py /path/to/your-project
+```
+
+**3 · Turn it on** (each person, in the project; new sessions pick it up)
+
+```bash
+python3 tools/memlayer/memory.py on
+```
+
+**4 · Build the search index**
+
+```bash
+python3 tools/memlayer/memory.py index
+```
+
+Check and try it:
+
+```bash
+python3 tools/memlayer/memory.py status
+python3 tools/memlayer/memory.py search "what did we decide about caching"
+```
+
+Or as a uv tool: `uv tool install ~/src/memlayer`, then `cd /path/to/your-project && memlayer install .`
+
+The installer copies the layer into `<project>/tools/memlayer/`, **merges** its hooks into
+`.claude/settings.json` (other hooks and keys stay) and records what it did in
+`.claude/memlayer-install.json`, so `uninstall` can take back exactly that.
+`install <project> --dry-run` lists what would be written and writes nothing. The installer
+never overwrites a file changed locally (it names it; `--force` writes it) and writes nothing
+at all when a step cannot be done safely.
+
+</details>
 
 <details>
 <summary>Side by side: who each option is for, what it needs</summary>
@@ -128,69 +230,6 @@ move from one to the other without touching its records.
 | Platforms | macOS on Apple Silicon (tested); others not supported yet | wherever that Python runs |
 
 </details>
-
-### Option A: Claude Code plugin
-
-The plugin is installed from a package you build from a clone. The build writes a local
-marketplace folder named `szcn`, and Claude Code installs from that folder.
-
-```bash
-git clone https://github.com/szcn/memlayer.git
-cd memlayer
-python3 scripts/build_plugin.py      # once per version: writes dist/szcn/ with plugins/memlayer/
-```
-
-The build needs any Python 3.9+ on the build machine only. It fetches a pinned CPython runtime
-(python-build-standalone, checked by size and SHA-256) unless you pass `--no-runtime`.
-
-Then, in Claude Code (add the marketplace, then install: two separate steps):
-
-```text
-/plugin marketplace add /absolute/path/to/memlayer/dist/szcn
-/plugin install memlayer@szcn
-/memlayer:setup
-```
-
-From a shell: `claude plugin marketplace add <path>` and `claude plugin install memlayer@szcn`.
-To try it for one session without installing anything:
-`claude --plugin-dir /absolute/path/to/memlayer/dist/szcn/plugins/memlayer`.
-
-> [!TIP]
-> **Skip the build:** the [latest release](https://github.com/szcn/memlayer/releases/latest)
-> carries the same package prebuilt for macOS on Apple Silicon. Extract it
-> (`tar -xzf memlayer-*-macos-arm64.tar.gz` gives `./szcn/`) and add that folder as the
-> marketplace. Building from a clone is the tested path; a browser-downloaded archive is not
-> tested yet (Gatekeeper and code signing are unchecked).
-
-> [!NOTE]
-> Installing straight from GitHub (`/plugin marketplace add szcn/memlayer`) is **not available
-> yet**: the marketplace manifest points to a package on your machine.
-
-Commands, profiles, update and removal: [`docs/plugin.md`](docs/plugin.md).
-
-### Option B: Project install (classic)
-
-```bash
-git clone https://github.com/szcn/memlayer.git ~/src/memlayer
-python3 ~/src/memlayer/install.py /path/to/your-project     # install, or update an existing install
-```
-
-Or as a uv tool: `uv tool install ~/src/memlayer`, then `cd /path/to/your-project && memlayer install .`
-
-The installer copies the layer into `<project>/tools/memlayer/`, **merges** its hooks into
-`.claude/settings.json` (other hooks and keys stay) and records what it did in
-`.claude/memlayer-install.json`, so `uninstall` can take back exactly that. Then, per person:
-
-```bash
-python3 tools/memlayer/memory.py on        # turn memory on for you (new sessions pick it up)
-python3 tools/memlayer/memory.py index     # build the search index
-python3 tools/memlayer/memory.py status    # what is on, what is indexed
-python3 tools/memlayer/memory.py search "what did we decide about caching"
-```
-
-`install <project> --dry-run` lists what would be written and writes nothing. The installer
-never overwrites a file changed locally (it names it; `--force` writes it) and writes nothing
-at all when a step cannot be done safely.
 
 ## How it works
 
