@@ -13,6 +13,8 @@ All notable changes to this project are documented here. The format follows
 - README hero: a cache-TTL example on top, a second diagram for a decision that changes
   mid-day and is pushed once to the session still coding; the refund example moved into a
   collapsible box.
+- README header: animated logo (`logo-animated.svg`: the record lines are written, the dot
+  is recalled, a light runs back down); the static `logo.svg` stays for other uses.
 
 ## [0.2.0] - 2026-12-25
 
