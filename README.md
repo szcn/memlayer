@@ -31,6 +31,11 @@ and handed back, with its source, when it matters.
 
 ## Why Memlayer
 
+<p align="center"><img src="docs/assets/why.svg" alt="Four reasons: a new session starts with almost nothing, since only CLAUDE.md and the start of the memory index load; recall you can check, since every record carries its source and a replaced decision is marked; it survives compaction, since memory comes back at session start, after compaction and on a related prompt; and there is nothing to run: Python standard library and SQLite FTS5, no server, no account, no telemetry." width="900"></p>
+
+<details>
+<summary>The same four points as text</summary>
+
 <table>
 <tr>
 <td width="50%" valign="top">
@@ -66,6 +71,8 @@ Records stay in `<project>/.memlayer/`, git-ignored.
 </td>
 </tr>
 </table>
+
+</details>
 
 ### Before and after
 
@@ -103,8 +110,13 @@ Records stay in `<project>/.memlayer/`, git-ignored.
 
 ## Quick start
 
+<p align="center"><img src="docs/assets/quickstart.svg" alt="Two ways in. Option A, Claude Code plugin, for you: build the package, add the local marketplace, install memlayer@szcn, run /memlayer:setup; memory is on by default. Option B, project install, for a team: clone, run install.py on the project, each person runs memory.py on, then index. Both use the same engine and data root." width="900"></p>
+
 There are two ways to use it. Both run the same engine on the same data root, so a project can
 move from one to the other without touching its records.
+
+<details>
+<summary>Side by side: who each option is for, what it needs</summary>
 
 | | Claude Code plugin | Project install (classic) |
 |---|---|---|
@@ -114,6 +126,8 @@ move from one to the other without touching its records.
 | Memory in a project | on by default; `/memlayer:disable` turns it off | off until each person runs `memory.py on` |
 | Commands | `/memlayer:<name>` (13 of them) | `python3 tools/memlayer/memory.py <name>` |
 | Platforms | macOS on Apple Silicon (tested); others not supported yet | wherever that Python runs |
+
+</details>
 
 ### Option A: Claude Code plugin
 
@@ -141,10 +155,16 @@ From a shell: `claude plugin marketplace add <path>` and `claude plugin install 
 To try it for one session without installing anything:
 `claude --plugin-dir /absolute/path/to/memlayer/dist/szcn/plugins/memlayer`.
 
+> [!TIP]
+> **Skip the build:** the [latest release](https://github.com/szcn/memlayer/releases/latest)
+> carries the same package prebuilt for macOS on Apple Silicon. Extract it
+> (`tar -xzf memlayer-*-macos-arm64.tar.gz` gives `./szcn/`) and add that folder as the
+> marketplace. Building from a clone is the tested path; a browser-downloaded archive is not
+> tested yet (Gatekeeper and code signing are unchecked).
+
 > [!NOTE]
 > Installing straight from GitHub (`/plugin marketplace add szcn/memlayer`) is **not available
-> yet**: the marketplace manifest points to the package built on your machine. A GitHub release
-> and marketplace are planned.
+> yet**: the marketplace manifest points to a package on your machine.
 
 Commands, profiles, update and removal: [`docs/plugin.md`](docs/plugin.md).
 
@@ -404,8 +424,6 @@ MIT, see [`LICENSE`](LICENSE). No model file is bundled: BGE-M3 (MIT) and BGE-re
 them. Third-party components of the built plugin package are listed in its
 `THIRD-PARTY-NOTICES.md`.
 
-<!-- Star history: works once the repository is public.
 ## Star history
 
 [![Star History Chart](https://api.star-history.com/svg?repos=szcn/memlayer&type=Date)](https://star-history.com/#szcn/memlayer&Date)
--->

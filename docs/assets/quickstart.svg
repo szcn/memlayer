@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+<title id="t">Quick start: two ways</title>
+<desc id="d">Option A, Claude Code plugin, for one person: clone and build the package, add the local marketplace, install memlayer@szcn, run /memlayer:setup; memory is on by default. Option B, project install, for a team: clone, run install.py on the project, each person runs memory.py on, then index; memory is off until each person turns it on. Both run the same engine on the same data root, so a project can switch without touching its records.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#072016"/><stop offset="1" stop-color="#04100b"/></linearGradient>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#34f5a4" opacity=".025"/></pattern></defs>
+<rect width="960" height="430" rx="24" fill="url(#bg)"/><rect width="960" height="430" rx="24" fill="url(#scan)"/>
+<text x="28" y="40" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#34f5a4" text-anchor="start" letter-spacing="2" opacity=".7">QUICK START</text>
+<text x="28" y="66" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#d9fff0" text-anchor="start" >Two ways in. Same engine, same records.</text>
+<rect x="28" y="88" width="445" height="290" rx="16" fill="#072016" fill-opacity=".85" stroke="#34f5a4" stroke-opacity=".45"/>
+<rect x="46" y="106" width="30" height="30" rx="8" fill="#34f5a4" fill-opacity=".16" stroke="#34f5a4" stroke-opacity=".7"/>
+<text x="61" y="126.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#34f5a4" text-anchor="middle" >A</text>
+<text x="88" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#d9fff0" text-anchor="start" >Claude Code plugin</text>
+<text x="88" y="138" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a9cbbd" text-anchor="start" >for you · memory on by default</text>
+<circle cx="61" cy="178" r="11" fill="none" stroke="#34f5a4" stroke-opacity=".7"/>
+<text x="61" y="182.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600" fill="#34f5a4" text-anchor="middle" >1</text>
+<line x1="61" y1="190" x2="61" y2="216" stroke="#34f5a4" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<text x="84" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#a9cbbd" text-anchor="start" >clone &amp; build</text>
+<rect x="84" y="176" width="369" height="22" rx="6" fill="#04100b" stroke="#34f5a4" stroke-opacity=".25"/>
+<text x="94" y="191" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#d9fff0" text-anchor="start" >python3 scripts/build_plugin.py</text>
+<circle cx="61" cy="228" r="11" fill="none" stroke="#34f5a4" stroke-opacity=".7"/>
+<text x="61" y="232.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600" fill="#34f5a4" text-anchor="middle" >2</text>
+<line x1="61" y1="240" x2="61" y2="266" stroke="#34f5a4" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<text x="84" y="220" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#a9cbbd" text-anchor="start" >add the marketplace</text>
+<rect x="84" y="226" width="369" height="22" rx="6" fill="#04100b" stroke="#34f5a4" stroke-opacity=".25"/>
+<text x="94" y="241" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#d9fff0" text-anchor="start" >/plugin marketplace add …/dist/szcn</text>
+<circle cx="61" cy="278" r="11" fill="none" stroke="#34f5a4" stroke-opacity=".7"/>
+<text x="61" y="282.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600" fill="#34f5a4" text-anchor="middle" >3</text>
+<line x1="61" y1="290" x2="61" y2="316" stroke="#34f5a4" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<text x="84" y="270" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#a9cbbd" text-anchor="start" >install</text>
+<rect x="84" y="276" width="369" height="22" rx="6" fill="#04100b" stroke="#34f5a4" stroke-opacity=".25"/>
+<text x="94" y="291" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#d9fff0" text-anchor="start" >/plugin install memlayer@szcn</text>
+<circle cx="61" cy="328" r="11" fill="none" stroke="#34f5a4" stroke-opacity=".7"/>
+<text x="61" y="332.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600" fill="#34f5a4" text-anchor="middle" >4</text>
+<text x="84" y="320" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#a9cbbd" text-anchor="start" >set up</text>
+<rect x="84" y="326" width="369" height="22" rx="6" fill="#04100b" stroke="#34f5a4" stroke-opacity=".25"/>
+<text x="94" y="341" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#d9fff0" text-anchor="start" >/memlayer:setup</text>
+<text x="84" y="366" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#34f5a4" text-anchor="start" opacity=".85">ships its own Python + SQLite</text>
+<rect x="487" y="88" width="445" height="290" rx="16" fill="#072016" fill-opacity=".85" stroke="#8fd3ff" stroke-opacity=".45"/>
+<rect x="505" y="106" width="30" height="30" rx="8" fill="#8fd3ff" fill-opacity=".16" stroke="#8fd3ff" stroke-opacity=".7"/>
+<text x="520" y="126.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#8fd3ff" text-anchor="middle" >B</text>
+<text x="547" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#d9fff0" text-anchor="start" >Project install</text>
+<text x="547" y="138" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#a9cbbd" text-anchor="start" >for a team · off until each person turns it on</text>
+<circle cx="520" cy="178" r="11" fill="none" stroke="#8fd3ff" stroke-opacity=".7"/>
+<text x="520" y="182.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600" fill="#8fd3ff" text-anchor="middle" >1</text>
+<line x1="520" y1="190" x2="520" y2="216" stroke="#8fd3ff" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<text x="543" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#a9cbbd" text-anchor="start" >clone</text>
+<rect x="543" y="176" width="369" height="22" rx="6" fill="#04100b" stroke="#8fd3ff" stroke-opacity=".25"/>
+<text x="553" y="191" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#d9fff0" text-anchor="start" >git clone …/szcn/memlayer.git</text>
+<circle cx="520" cy="228" r="11" fill="none" stroke="#8fd3ff" stroke-opacity=".7"/>
+<text x="520" y="232.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600" fill="#8fd3ff" text-anchor="middle" >2</text>
+<line x1="520" y1="240" x2="520" y2="266" stroke="#8fd3ff" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<text x="543" y="220" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#a9cbbd" text-anchor="start" >install into the project</text>
+<rect x="543" y="226" width="369" height="22" rx="6" fill="#04100b" stroke="#8fd3ff" stroke-opacity=".25"/>
+<text x="553" y="241" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#d9fff0" text-anchor="start" >python3 install.py /path/to/project</text>
+<circle cx="520" cy="278" r="11" fill="none" stroke="#8fd3ff" stroke-opacity=".7"/>
+<text x="520" y="282.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600" fill="#8fd3ff" text-anchor="middle" >3</text>
+<line x1="520" y1="290" x2="520" y2="316" stroke="#8fd3ff" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<text x="543" y="270" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#a9cbbd" text-anchor="start" >turn it on (each person)</text>
+<rect x="543" y="276" width="369" height="22" rx="6" fill="#04100b" stroke="#8fd3ff" stroke-opacity=".25"/>
+<text x="553" y="291" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#d9fff0" text-anchor="start" >python3 tools/memlayer/memory.py on</text>
+<circle cx="520" cy="328" r="11" fill="none" stroke="#8fd3ff" stroke-opacity=".7"/>
+<text x="520" y="332.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="600" fill="#8fd3ff" text-anchor="middle" >4</text>
+<text x="543" y="320" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#a9cbbd" text-anchor="start" >build the index</text>
+<rect x="543" y="326" width="369" height="22" rx="6" fill="#04100b" stroke="#8fd3ff" stroke-opacity=".25"/>
+<text x="553" y="341" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#d9fff0" text-anchor="start" >python3 tools/memlayer/memory.py index</text>
+<text x="543" y="366" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#8fd3ff" text-anchor="start" opacity=".85">needs Python 3.9+ with FTS5</text>
+<path d="M250.5 378 V394 H709.5 V378" fill="none" stroke="#a9cbbd" stroke-opacity=".4" stroke-dasharray="4 4"/>
+<rect x="300.0" y="381" width="360" height="26" rx="13" fill="#04100b" stroke="#a9cbbd" stroke-opacity=".4"/>
+<text x="480.0" y="398.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#a9cbbd" text-anchor="middle" >switch any time: one data root, records untouched</text>
+</svg>
