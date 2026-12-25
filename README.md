@@ -27,7 +27,7 @@ and handed back, with its source, when it matters.
 <br><br>
 <img src="docs/assets/hero-change.svg" alt="One long working day. 10:00, session A: the user sets the cache TTL to 10 minutes and Claude starts writing cache.ts. 14:00, session B: a teammate changes it to 5 minutes; Memlayer records CHANGE cache TTL, old 10 min, new 5 min. 14:01, session A is still coding: before its next step the change is pushed to it once, and Claude uses 5 minutes instead of 10." width="900">
 
-<details>
+<details open>
 <summary>Another example: a business rule</summary>
 <br>
 <img src="docs/assets/hero.svg" alt="Monday, session one: the user says the refund window is now 14 days, 7 for electronics. In the background Memlayer writes it as a decision in observations.md and indexes it in SQLite. Tuesday, a new session asks for the refund window; the record comes back with its source before Claude answers 14 days, 7 for electronics." width="900">
