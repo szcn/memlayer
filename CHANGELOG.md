@@ -10,6 +10,9 @@ All notable changes to this project are documented here. The format follows
 
 - README Quick start: each option is a collapsible box (closed by default) with numbered,
   copyable steps under the overview diagram.
+- README hero: a cache-TTL example on top, a second diagram for a decision that changes
+  mid-day and is pushed once to the session still coding; the refund example moved into a
+  collapsible box.
 
 ## [0.2.0] - 2026-12-25
 
