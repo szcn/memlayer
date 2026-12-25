@@ -441,7 +441,7 @@ modules flat into `<project>/tools/memlayer/`, where they run by path; the plugi
 package. Main modules: `memory.py` (CLI), `hooks.py` (single hook entry point), `observer.py`,
 `context.py` (session start, compaction, recall), `retrieval.py`, `reranker.py`,
 `compression.py`, `common.py` (paths, state, masking), `profile.py`, `installer.py`.
-On a fresh clone the test suite passes on Python 3.13 (855 passed, 3 skipped) and 3.9 (854 passed,
+On a fresh clone the test suite passes on Python 3.13 (857 passed, 3 skipped) and 3.9 (856 passed,
 4 skipped); two of the skips need the bundled plugin runtime (`scripts/build_plugin.py`).
 
 ## Contributing
