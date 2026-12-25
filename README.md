@@ -12,7 +12,7 @@ and handed back, with its source, when it matters.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
-[![Tests: 857 passed](https://img.shields.io/badge/tests-857%20passed-brightgreen.svg)](#development)
+[![tests](https://github.com/szcn/memlayer/actions/workflows/tests.yml/badge.svg)](https://github.com/szcn/memlayer/actions/workflows/tests.yml)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](docs/plugin.md)
 [![No server · no telemetry](https://img.shields.io/badge/no%20server-no%20telemetry-34f5a4.svg)](#privacy)
 [![Release](https://img.shields.io/github/v/release/szcn/memlayer?sort=semver)](https://github.com/szcn/memlayer/releases)
@@ -448,7 +448,8 @@ modules flat into `<project>/tools/memlayer/`, where they run by path; the plugi
 package. Main modules: `memory.py` (CLI), `hooks.py` (single hook entry point), `observer.py`,
 `context.py` (session start, compaction, recall), `retrieval.py`, `reranker.py`,
 `compression.py`, `common.py` (paths, state, masking), `profile.py`, `installer.py`.
-The test suite passes on Python 3.13 (857 passed, 1 skipped) and 3.9 (856 passed, 2 skipped).
+On a fresh clone the test suite passes on Python 3.13 (855 passed, 3 skipped) and 3.9 (854 passed,
+4 skipped); two of the skips need the bundled plugin runtime (`scripts/build_plugin.py`).
 
 ## Contributing
 
