@@ -201,6 +201,10 @@ flowchart LR
 `memory.py profile` (plugin: `/memlayer:profile`) shows the preferred and the active profile
 and, when they differ, why; `profile lite|standard|advanced` chooses.
 
+<p align="center">
+  <img src="docs/assets/retrieval-profiles.svg" width="860" alt="Three retrieval profiles as stacks: Lite runs word search only; Standard adds local meaning search and automatic recall; Advanced adds a local rerank. A profile that cannot run falls back one step and says why.">
+</p>
+
 | | Lite | Standard (default) | Advanced |
 |---|---|---|---|
 | Words (FTS5), parts (trigram), RRF | yes | yes | yes |
