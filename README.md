@@ -13,10 +13,8 @@ and handed back, with its source, when it matters.
 [![Tests: 857 passed](https://img.shields.io/badge/tests-857%20passed-brightgreen.svg)](#development)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](docs/plugin.md)
 [![No server · no telemetry](https://img.shields.io/badge/no%20server-no%20telemetry-34f5a4.svg)](#privacy)
-<!-- Ready for the first GitHub release; these badges show "no releases" until then:
 [![Release](https://img.shields.io/github/v/release/szcn/memlayer?sort=semver)](https://github.com/szcn/memlayer/releases)
 [![Downloads](https://img.shields.io/github/downloads/szcn/memlayer/total.svg)](https://github.com/szcn/memlayer/releases)
--->
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Shared memory](#sessions-working-together) ·
 [Benchmarks](#benchmarks) · [Privacy](#privacy) · [Docs](#documentation)
