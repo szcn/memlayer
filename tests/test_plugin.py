@@ -367,6 +367,15 @@ def test_the_manifest_hooks_and_skills_are_what_the_platform_reads() -> None:
     assert all(h[2] in (*plugin.HOOK_EVENTS, *plugin.LOG_EVENTS) for h in seen)
 
 
+def _build_script():
+    sys.path.insert(0, str(REPO / "scripts"))
+    try:
+        import build_plugin
+    finally:
+        sys.path.pop(0)
+    return build_plugin
+
+
 def test_the_thirteen_commands_each_have_a_working_skill() -> None:
     skills = TEMPLATE / "memlayer" / "skills"
     assert sorted(d.name for d in skills.iterdir()) == sorted(COMMANDS)
@@ -392,11 +401,7 @@ def test_the_thirteen_commands_each_have_a_working_skill() -> None:
 def package(tmp_path_factory: pytest.TempPathFactory) -> Path:
     """The package built for real, with the bundled runtime when its pinned archive is at hand
     (the build cache); a slim one otherwise."""
-    sys.path.insert(0, str(REPO / "scripts"))
-    try:
-        import build_plugin
-    finally:
-        sys.path.pop(0)
+    build_plugin = _build_script()
     out = tmp_path_factory.mktemp("dist")
     tarball = REPO / ".build-cache" / build_plugin.RUNTIME["file"]
     market = build_plugin.build(out, tarball.is_file(), tarball, REPO / ".build-cache")
@@ -602,6 +607,41 @@ def test_a_bundled_python_that_cannot_start_falls_back(tmp_path: Path) -> None:
     assert hook.returncode == 0  # a hook never fails the session, runtime or not
 
 
+def test_a_package_that_came_as_a_zip_starts_the_versioned_interpreter(tmp_path: Path) -> None:
+    """A zip extraction keeps the executable bit but may write a link as a small text file that
+    holds the link's target. The launcher starts the real, versioned interpreter, whether the
+    `python3` beside it is missing (the release zip) or such a text file."""
+    import shutil
+
+    root = tmp_path / "plug in"
+    shutil.copytree(TEMPLATE / "memlayer", root)
+    shutil.copytree(REPO / "src" / "memlayer", root / "lib" / "memlayer")
+    folder = root / "runtime" / "python" / "bin"
+    folder.mkdir(parents=True)
+    mark = tmp_path / "ran-bundled"
+    real = folder / "python3.13"
+    real.write_text(f'#!/bin/sh\n: > "{mark}"\nexec "{sys.executable}" "$@"\n')
+    real.chmod(0o755)
+    proj = tmp_path / "proj"
+    (proj / ".git").mkdir(parents=True)
+    env = {"HOME": str(tmp_path / "home"), "PATH": "/usr/bin:/bin"}
+
+    def version() -> subprocess.CompletedProcess:
+        mark.unlink(missing_ok=True)
+        return subprocess.run(  # noqa: S603
+            [str(root / "bin" / "memlayer"), "version"],
+            cwd=proj, env=env, capture_output=True, text=True, timeout=60, check=False,
+        )  # fmt: skip
+
+    r = version()  # no python3 beside it at all
+    assert r.returncode == 0 and r.stdout.strip() == __version__ and mark.exists(), r.stderr
+    (folder / "python3").write_text("python3.13")  # what the extraction leaves of a link
+    (folder / "python3").chmod(0o755)
+    r = version()
+    assert r.returncode == 0 and r.stdout.strip() == __version__ and mark.exists(), r.stderr
+    assert "not found" not in r.stderr
+
+
 def test_the_build_is_repeatable_ships_only_tracked_files_and_can_be_verified(
     tmp_path: Path,
 ) -> None:
@@ -634,8 +674,9 @@ def test_the_build_is_repeatable_ships_only_tracked_files_and_can_be_verified(
 
     def run(name: str) -> tuple[Path, str]:
         r = subprocess.run(  # noqa: S603
-            [*build, "--out", str(tmp_path / name)], capture_output=True, text=True, check=True
-        )
+            [*build, "--out", str(tmp_path / name), "--release", str(tmp_path / name / "rel")],
+            capture_output=True, text=True, check=True,
+        )  # fmt: skip
         return tmp_path / name / "szcn" / "plugins" / "memlayer", r.stdout
 
     a, _ = run("a")
@@ -644,6 +685,15 @@ def test_the_build_is_repeatable_ships_only_tracked_files_and_can_be_verified(
     info = json.loads((a / "BUILD.json").read_text())
     assert info["source_exact"] is True and info["source_commit"]
     assert (a / "SHA256SUMS").read_text() == (b / "SHA256SUMS").read_text()  # byte for byte
+    (scratch / "NOTES.md").write_text("a commit that changes nothing of the package\n")
+    git("add", "-A")
+    git("commit", "-q", "-m", "elsewhere")
+    later, _ = run("later")  # … so the package is the same one, from the same commit
+    assert (later / "SHA256SUMS").read_text() == (a / "SHA256SUMS").read_text()
+    assert json.loads((later / "BUILD.json").read_text()) == info
+    _the_release_archives_are_repeatable_and_installable(tmp_path / "a" / "rel", tmp_path / "b")
+    r = subprocess.run([*build, "--release", str(tmp_path / "p"), "--pin"], capture_output=True)  # noqa: S603
+    assert r.returncode == 2  # a slim package is never what the marketplace file points at
     stray = scratch / "src" / "memlayer" / "zz_stray_note.py"
     stray.write_text("# not tracked: must not be packaged\n")
     c, out = run("c")
@@ -656,6 +706,39 @@ def test_the_build_is_repeatable_ships_only_tracked_files_and_can_be_verified(
     assert r.returncode == 1 and "changed: lib/memlayer/common.py" in r.stdout
     r = subprocess.run([*verify, str(tmp_path)], capture_output=True, text=True, check=False)  # noqa: S603
     assert r.returncode == 1 and "no SHA256SUMS" in r.stdout and "Traceback" not in r.stderr
+
+
+def _the_release_archives_are_repeatable_and_installable(rel: Path, again: Path) -> None:
+    """The zip is the plugin folder itself (what an `archive` source installs), the tar is the
+    marketplace folder `szcn/`; each has its `.sha256`, and a second build gives the same bytes."""
+    import hashlib
+    import tarfile
+    import zipfile
+
+    names = (
+        f"memlayer-{__version__}-macos-arm64.zip",
+        f"memlayer-{__version__}-macos-arm64.tar.gz",
+    )
+    for name in names:
+        data = (rel / name).read_bytes()
+        assert data == (again / "rel" / name).read_bytes(), name  # byte for byte
+        digest = hashlib.sha256(data).hexdigest()
+        assert (rel / (name + ".sha256")).read_text() == f"{digest}  {name}\n"
+    with zipfile.ZipFile(rel / names[0]) as zf:
+        infos = {i.filename: i for i in zf.infolist()}
+        assert json.loads(zf.read(".claude-plugin/plugin.json"))["version"] == __version__
+        assert {"hooks/hooks.json", "bin/memlayer", "lib/memlayer/plugin.py", "SHA256SUMS"} <= set(
+            infos
+        )
+        modes = {name: i.external_attr >> 16 for name, i in infos.items()}
+        assert modes["bin/memlayer"] == 0o100755 and modes["hooks/hooks.json"] == 0o100644
+        assert all(m >> 12 in (0o10, 0o04) for m in modes.values())  # files and folders, no link
+        listed = {r.split("  ", 1)[1] for r in zf.read("SHA256SUMS").decode().splitlines()}
+        assert listed == {n for n in infos if not n.endswith("/")} - {"SHA256SUMS"}
+    with tarfile.open(rel / names[1]) as tf:
+        members = set(tf.getnames())
+    assert "szcn/.claude-plugin/marketplace.json" in members
+    assert "szcn/plugins/memlayer/bin/memlayer" in members
 
 
 def test_off_on_purpose_wins_and_a_malformed_settings_entry_is_no_crash(

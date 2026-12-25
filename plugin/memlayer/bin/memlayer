@@ -37,7 +37,15 @@ system_python() {
   printf '%s' "$found"
 }
 
+# the bundled interpreter: its real, versioned file first. A package that came as a zip has no
+# python3 link (a zip extraction may write a link as a small text file), so the link is second.
 py="$root/runtime/python/bin/python3"
+for found in "$root"/runtime/python/bin/python3.[0-9]*; do
+  if [ -f "$found" ] && [ ! -L "$found" ] && [ -x "$found" ]; then
+    py=$found
+    break
+  fi
+done
 bundled=1
 if [ ! -x "$py" ]; then
   bundled=0 # no bundled runtime for this platform
