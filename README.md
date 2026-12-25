@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.svg" width="96" height="96" alt="Memlayer logo">
+
 # Memlayer
 
 ### Your Claude Code sessions forget. Memlayer doesn't.
