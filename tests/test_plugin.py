@@ -376,6 +376,42 @@ def _build_script():
     return build_plugin
 
 
+def test_the_repository_is_a_marketplace_that_points_at_this_versions_release_zip(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`/plugin marketplace add szcn/memlayer` reads the repository's own marketplace file: the
+    same name as the local one, one entry, the release zip of this version pinned by SHA-256."""
+    build_plugin = _build_script()
+    catalog = json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text())
+    assert catalog["name"] == "szcn" and catalog["owner"] == {"name": "szcn"}
+    (entry,) = catalog["plugins"]
+    assert entry["name"] == "memlayer" and entry["version"] == __version__
+    source = entry["source"]
+    assert set(source) == {"source", "url", "sha256"} and source["source"] == "archive"
+    assert source["url"] == build_plugin.archive_url(__version__)
+    assert source["url"] == (
+        "https://github.com/szcn/memlayer/releases/download/"
+        f"v{__version__}/memlayer-{__version__}-macos-arm64.zip"
+    )
+    assert len(source["sha256"]) == 64 and set(source["sha256"]) <= set("0123456789abcdef")
+    assert set(source["sha256"]) != {"0"}  # a real digest, not a placeholder
+    # --pin rewrites exactly that entry, and nothing else of the file
+    copy = tmp_path / "marketplace.json"
+    copy.write_text(json.dumps(catalog))
+    monkeypatch.setattr(build_plugin, "CATALOG", copy)
+    monkeypatch.setattr(build_plugin, "REPO", tmp_path)
+    build_plugin.pin("9.9.9", "ab" * 32)
+    pinned = json.loads(copy.read_text())
+    assert pinned["plugins"][0]["source"] == {
+        "source": "archive",
+        "url": build_plugin.archive_url("9.9.9"),
+        "sha256": "ab" * 32,
+    }
+    assert pinned["plugins"][0]["version"] == "9.9.9"
+    pinned["plugins"][0].update(source=source, version=__version__)
+    assert pinned == catalog
+
+
 def test_the_thirteen_commands_each_have_a_working_skill() -> None:
     skills = TEMPLATE / "memlayer" / "skills"
     assert sorted(d.name for d in skills.iterdir()) == sorted(COMMANDS)

@@ -1,0 +1,21 @@
+{
+  "name": "szcn",
+  "description": "Memlayer: local session memory for Claude Code",
+  "owner": {
+    "name": "szcn"
+  },
+  "plugins": [
+    {
+      "name": "memlayer",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/szcn/memlayer/releases/download/v0.3.0/memlayer-0.3.0-macos-arm64.zip",
+        "sha256": "e863c980f7bd180dd203ecb0513dbd7050c161d4a8e1e56cd66a5c68049027ae"
+      },
+      "description": "Local session memory for Claude Code (Lite works with no model and no network). Prebuilt for macOS on Apple Silicon, with its own Python runtime.",
+      "version": "0.3.0",
+      "homepage": "https://github.com/szcn/memlayer",
+      "license": "MIT"
+    }
+  ]
+}
