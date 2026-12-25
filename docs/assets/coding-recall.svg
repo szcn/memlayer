@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="262" viewBox="0 0 760 262" role="img" aria-labelledby="title desc">
+<title id="title">Coding recall: Claude Code alone vs. with Memlayer</title>
+<desc id="desc">Claude Code alone: 0 correct, 20 don't know, 0 wrong of 20; Claude Code + Memlayer: 16 correct, 4 don't know, 0 wrong of 20</desc>
+<style>
+  .t  { fill: #737d87; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .ax { stroke: #737d87; stroke-opacity: .3; }
+  .ci { stroke: #737d87; }
+</style>
+<text class="t" x="24.0" y="32.0" font-size="17" text-anchor="start" font-weight="600">Coding recall in a fresh session</text>
+<text class="t" x="24.0" y="54.0" font-size="12" text-anchor="start" font-weight="normal">20 facts stated in 4 earlier sessions, each asked in a new claude -p session (no --resume), model Haiku.</text>
+<rect x="24" y="69" width="12" height="12" rx="3" fill="#2f81f7"/>
+<text class="t" x="42.0" y="79.5" font-size="12" text-anchor="start" font-weight="normal">Correct</text>
+<rect x="113" y="69" width="12" height="12" rx="3" fill="#afb8c1"/>
+<text class="t" x="131.0" y="79.5" font-size="12" text-anchor="start" font-weight="normal">Don't know</text>
+<rect x="223" y="69" width="12" height="12" rx="3" fill="#cf222e"/>
+<text class="t" x="241.0" y="79.5" font-size="12" text-anchor="start" font-weight="normal">Wrong</text>
+<text class="t" x="224.0" y="116.5" font-size="13" text-anchor="end" font-weight="normal">Claude Code alone</text>
+<rect x="236.0" y="98.0" width="444.0" height="28" rx="4" fill="#afb8c1"/>
+<text x="246.0" y="116.5" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2328" font-weight="600">20 don't know</text>
+<text class="t" x="740.0" y="116.5" font-size="13" text-anchor="end" font-weight="600">0 / 20</text>
+<text class="t" x="224.0" y="166.5" font-size="13" text-anchor="end" font-weight="normal">Claude Code + Memlayer</text>
+<rect x="236.0" y="148.0" width="355.2" height="28" rx="4" fill="#2f81f7"/>
+<text x="246.0" y="166.5" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#ffffff" font-weight="600">16 correct</text>
+<rect x="593.2" y="148.0" width="86.8" height="28" rx="4" fill="#afb8c1"/>
+<text x="603.2" y="166.5" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2328" font-weight="600">4 don't know</text>
+<text class="t" x="740.0" y="166.5" font-size="13" text-anchor="end" font-weight="600">16 / 20</text>
+<text class="t" x="24.0" y="228.0" font-size="11" text-anchor="start" font-weight="normal">0 wrong answers in both arms. 95 % Wilson interval for 16 / 20: 0.58–0.92. Single run, synthetic project.</text>
+<text class="t" x="24.0" y="246.0" font-size="11" text-anchor="start" font-weight="normal">Nobody wrote anything down: a person who keeps decisions in CLAUDE.md gets them back without Memlayer.</text>
+</svg>

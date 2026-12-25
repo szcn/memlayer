@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "enable_var": "MEMLAYER_ENABLED",
+  "board": true,
+  "session_names": true,
+  "progress_notes": true,
+  "session_log": true,
+  "decisions_dir": "docs/decisions",
+  "team_file": "docs/memlayer/knowledge.md",
+  "extra_sources": [],
+  "skills": [],
+  "install_tests": true
+}

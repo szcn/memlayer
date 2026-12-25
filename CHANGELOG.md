@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.2.0] - YYYY-MM-DD
+
+First public release.
+
+### Added
+
+- Background observer and reflector: short observation lines and periodic reflections per
+  session, written with the person's own `claude -p`, secrets masked before writing.
+- Search over SQLite FTS5 (words), trigram parts and rank fusion, with optional local meaning
+  vectors (`bge-m3`) and an optional local cross-encoder rerank (`bge-reranker-v2-m3`).
+- Retrieval profiles Lite, Standard (default) and Advanced, with visible fallback and reason;
+  `MEMLAYER_RERANK_MODE=uncertain` for conditional reranking.
+- Automatic recall before a prompt, context recovery at session start and after compaction,
+  each record with its source path.
+- A record replaced by a later decision is dropped from automatic recall and marked in search.
+- Shared memory between sessions of one project, session board, progress notes, session names,
+  change notification and tool-output compression; ten features, each with its own switch.
+- Claude Code plugin (`memlayer@szcn`) built from a clone with `scripts/build_plugin.py`, with a
+  bundled CPython runtime for macOS on Apple Silicon; 13 `/memlayer:<name>` commands.
+- Classic project install (`install.py`, or `memlayer install` as a uv tool) that merges hooks,
+  records what it wrote, and takes exactly that back on `uninstall`.
+- Benchmarks: LongMemEval_S end-to-end and retrieval, a coding recall trial, and a labelled
+  synthetic set (`bench/`, `docs/benchmark*.md`).
+
+[Unreleased]: https://github.com/szcn/memlayer/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/szcn/memlayer/releases/tag/v0.2.0

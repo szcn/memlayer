@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="372" viewBox="0 0 760 372" role="img" aria-labelledby="title desc">
+<title id="title">LongMemEval_S end-to-end accuracy by retrieval profile</title>
+<desc id="desc">No memory layer: 4 of 60 (6.7 %, 95 % CI 0.026-0.159); Lite: 52 of 60 (86.7 %, 95 % CI 0.758-0.931); Standard: 53 of 60 (88.3 %, 95 % CI 0.778-0.942); Advanced · rerank always: 56 of 60 (93.3 %, 95 % CI 0.841-0.974); Advanced · rerank if unsure: 54 of 60 (90.0 %, 95 % CI 0.799-0.953)</desc>
+<style>
+  .t  { fill: #737d87; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .ax { stroke: #737d87; stroke-opacity: .3; }
+  .ci { stroke: #737d87; }
+</style>
+<text class="t" x="24.0" y="32.0" font-size="17" text-anchor="start" font-weight="600">LongMemEval_S · end-to-end answer accuracy</text>
+<text class="t" x="24.0" y="54.0" font-size="12" text-anchor="start" font-weight="normal">60-question stratified sample (seed 20261224), same questions for every arm. Sonnet answers, Sonnet judges.</text>
+<text class="t" x="24.0" y="71.0" font-size="12" text-anchor="start" font-weight="normal">Whiskers: 95 % Wilson interval.</text>
+<line class="ax" x1="236.0" y1="84" x2="236.0" y2="312" stroke-width="1"/>
+<text class="t" x="236.0" y="328.0" font-size="11" text-anchor="middle" font-weight="normal">0 %</text>
+<line class="ax" x1="336.0" y1="84" x2="336.0" y2="312" stroke-width="1"/>
+<text class="t" x="336.0" y="328.0" font-size="11" text-anchor="middle" font-weight="normal">25 %</text>
+<line class="ax" x1="436.0" y1="84" x2="436.0" y2="312" stroke-width="1"/>
+<text class="t" x="436.0" y="328.0" font-size="11" text-anchor="middle" font-weight="normal">50 %</text>
+<line class="ax" x1="536.0" y1="84" x2="536.0" y2="312" stroke-width="1"/>
+<text class="t" x="536.0" y="328.0" font-size="11" text-anchor="middle" font-weight="normal">75 %</text>
+<line class="ax" x1="636.0" y1="84" x2="636.0" y2="312" stroke-width="1"/>
+<text class="t" x="636.0" y="328.0" font-size="11" text-anchor="middle" font-weight="normal">100 %</text>
+<text class="t" x="224.0" y="107.5" font-size="13" text-anchor="end" font-weight="normal">No memory layer</text>
+<rect x="236" y="92.0" width="26.7" height="22" rx="4" fill="#8c959f"/>
+<g class="ci" stroke-width="2" fill="none"><line x1="246.4" y1="103.0" x2="299.6" y2="103.0"/><line x1="246.4" y1="97.0" x2="246.4" y2="109.0"/><line x1="299.6" y1="97.0" x2="299.6" y2="109.0"/></g>
+<text class="t" x="740.0" y="107.5" font-size="13" text-anchor="end" font-weight="600">4 / 60</text>
+<text class="t" x="688.0" y="107.5" font-size="12" text-anchor="end" font-weight="normal">7 %</text>
+<text class="t" x="224.0" y="153.5" font-size="13" text-anchor="end" font-weight="normal">Lite</text>
+<rect x="236" y="138.0" width="346.7" height="22" rx="4" fill="#2f81f7"/>
+<g class="ci" stroke-width="2" fill="none"><line x1="539.2" y1="149.0" x2="608.4" y2="149.0"/><line x1="539.2" y1="143.0" x2="539.2" y2="155.0"/><line x1="608.4" y1="143.0" x2="608.4" y2="155.0"/></g>
+<text class="t" x="740.0" y="153.5" font-size="13" text-anchor="end" font-weight="600">52 / 60</text>
+<text class="t" x="688.0" y="153.5" font-size="12" text-anchor="end" font-weight="normal">87 %</text>
+<text class="t" x="224.0" y="199.5" font-size="13" text-anchor="end" font-weight="normal">Standard</text>
+<rect x="236" y="184.0" width="353.3" height="22" rx="4" fill="#2f81f7"/>
+<g class="ci" stroke-width="2" fill="none"><line x1="547.2" y1="195.0" x2="612.8" y2="195.0"/><line x1="547.2" y1="189.0" x2="547.2" y2="201.0"/><line x1="612.8" y1="189.0" x2="612.8" y2="201.0"/></g>
+<text class="t" x="740.0" y="199.5" font-size="13" text-anchor="end" font-weight="600">53 / 60</text>
+<text class="t" x="688.0" y="199.5" font-size="12" text-anchor="end" font-weight="normal">88 %</text>
+<text class="t" x="224.0" y="245.5" font-size="13" text-anchor="end" font-weight="normal">Advanced · rerank always</text>
+<rect x="236" y="230.0" width="373.3" height="22" rx="4" fill="#2f81f7"/>
+<g class="ci" stroke-width="2" fill="none"><line x1="572.4" y1="241.0" x2="625.6" y2="241.0"/><line x1="572.4" y1="235.0" x2="572.4" y2="247.0"/><line x1="625.6" y1="235.0" x2="625.6" y2="247.0"/></g>
+<text class="t" x="740.0" y="245.5" font-size="13" text-anchor="end" font-weight="600">56 / 60</text>
+<text class="t" x="688.0" y="245.5" font-size="12" text-anchor="end" font-weight="normal">93 %</text>
+<text class="t" x="224.0" y="291.5" font-size="13" text-anchor="end" font-weight="normal">Advanced · rerank if unsure</text>
+<rect x="236" y="276.0" width="360.0" height="22" rx="4" fill="#2f81f7"/>
+<g class="ci" stroke-width="2" fill="none"><line x1="555.6" y1="287.0" x2="617.2" y2="287.0"/><line x1="555.6" y1="281.0" x2="555.6" y2="293.0"/><line x1="617.2" y1="281.0" x2="617.2" y2="293.0"/></g>
+<text class="t" x="740.0" y="291.5" font-size="13" text-anchor="end" font-weight="600">54 / 60</text>
+<text class="t" x="688.0" y="291.5" font-size="12" text-anchor="end" font-weight="normal">90 %</text>
+<text class="t" x="24.0" y="356.0" font-size="11" text-anchor="start" font-weight="normal">Single run. Search over raw session text (the observer chain is not exercised). Not comparable with published full-set scores.</text>
+</svg>

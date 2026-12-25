@@ -1,0 +1,24 @@
+{
+ "dataset_file": "longmemeval_s_cleaned.json",
+ "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+ "judge_source_sha256": "ecce9c4c79dc89d99534ac17b383a5cbb5b9f0c69ee98adaf0684742e3d95251",
+ "instances": 500,
+ "questions_run": 60,
+ "seed": 20261224,
+ "abstention_in_sample": 4,
+ "arms": [
+  "standard",
+  "advanced-always",
+  "advanced-uncertain"
+ ],
+ "sessions_given": 10,
+ "answering_model": "sonnet",
+ "judge_model": "sonnet",
+ "model_calls": 360,
+ "embed_model": "bge-m3",
+ "differs_from_the_paper": [
+  "a stratified sample, not the 500 questions",
+  "Claude answers and judges (the paper's judge is GPT-4o)",
+  "raw session text found by search; no observer, no summaries"
+ ]
+}

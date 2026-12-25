@@ -1,0 +1,15 @@
+{
+  "name": "szcn",
+  "description": "Local test marketplace for the Memlayer plugin",
+  "owner": {
+    "name": "szcn"
+  },
+  "plugins": [
+    {
+      "name": "memlayer",
+      "source": "./plugins/memlayer",
+      "description": "Local session memory for Claude Code (Lite works with no model and no network)",
+      "version": "0.2.0"
+    }
+  ]
+}

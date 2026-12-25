@@ -1,0 +1,49 @@
+[project]
+name = "memlayer"
+dynamic = ["version"]
+description = "A local, file-based memory layer for Claude Code sessions: hooks, observer, SQLite FTS5 search."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"  # macOS python3 is 3.9; tests guard it
+dependencies = []  # standard library only (sqlite3 with FTS5)
+
+[project.scripts]
+memlayer = "memlayer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/szcn/memlayer"
+Repository = "https://github.com/szcn/memlayer"
+Issues = "https://github.com/szcn/memlayer/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/memlayer/__init__.py"
+
+# One package, src/memlayer: the same folder a project install copies to <project>/tools/memlayer/
+# and the plugin ships. Instructions and skill templates travel inside it.
+[tool.hatch.build.targets.wheel]
+packages = ["src/memlayer"]
+exclude = ["__pycache__", "*.pyc", ".*"]  # no hidden file or folder
+
+[tool.hatch.build.targets.sdist]
+exclude = [".venv", "dist", "__pycache__", ".pytest_cache", ".ruff_cache"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"  # the hooks and install.py run on macOS python3 (3.9)
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

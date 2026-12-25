@@ -1,0 +1,78 @@
+#!/bin/sh
+# Memlayer launcher: picks the bundled runtime and hands over to the plugin's entry point.
+# POSIX sh only (present on every macOS); no Python, Homebrew, sqlite3 or Docker is assumed.
+# A hook call (first argument "hook" / "hook-log") never fails the session: it exits 0.
+
+case "$1" in hook|hook-log) is_hook=1 ;; *) is_hook=0 ;; esac
+
+# the few tools used below are found in the system's own folders even when PATH is empty or
+# odd; they are added after the person's own entries, whose order is theirs
+PATH="${PATH:+$PATH:}/usr/bin:/bin"
+export PATH
+
+self=$0
+case "$self" in */*) ;; *) self=$(command -v -- "$self" 2>/dev/null) || self=./$0 ;; esac
+# follow links to this file (bin/ may be reached through a link); bounded, no readlink -f needed
+n=0
+while [ -L "$self" ] && [ "$n" -lt 16 ]; do
+  target=$(readlink "$self" 2>/dev/null) || break
+  case "$target" in /*) self=$target ;; *) self=${self%/*}/$target ;; esac
+  n=$((n + 1))
+done
+here=$(CDPATH= cd -P -- "${self%/*}" 2>/dev/null && pwd -P) || {
+  [ "$is_hook" = 1 ] && exit 0
+  echo "memlayer: cannot find the plugin folder." >&2
+  exit 3
+}
+root=${here%/*}
+entry="$root/lib/memlayer/plugin.py"
+
+# a python3 of the system, if there is a real one. macOS ships /usr/bin/python3 as a stub that
+# opens an install dialog without the developer tools: never call that.
+system_python() {
+  found=$(command -v python3 2>/dev/null) || found=""
+  if [ "$found" = /usr/bin/python3 ] && [ "$(uname -s)" = Darwin ]; then
+    xcode-select -p >/dev/null 2>&1 || found=""
+  fi
+  printf '%s' "$found"
+}
+
+py="$root/runtime/python/bin/python3"
+bundled=1
+if [ ! -x "$py" ]; then
+  bundled=0 # no bundled runtime for this platform
+  py=$(system_python)
+fi
+if [ -z "$py" ] || [ ! -f "$entry" ]; then
+  [ "$is_hook" = 1 ] && exit 0
+  echo "memlayer: no usable runtime (the plugin's bundled runtime is missing and no python3 was found). Reinstall the plugin: /plugin install memlayer@szcn" >&2
+  exit 3
+fi
+
+# -I: isolated from PYTHON* variables and the user's site-packages; -B: nothing is written into
+# the plugin folder (it may be a read-only cache)
+launch() {
+  MEMLAYER_PLUGIN=1 MEMLAYER_PLUGIN_ROOT="$root" "$py" -I -B "$entry" "$@"
+}
+
+launch "$@"
+rc=$?
+if [ "$bundled" = 1 ]; then
+  case "$rc" in
+  126 | 127)
+    # the bundled interpreter is there but the shell could not start it (another architecture,
+    # a damaged file). Nothing ran and nothing was read from the input, so the same call goes
+    # to a system python3 when there is one.
+    py=$(system_python)
+    if [ -z "$py" ]; then
+      [ "$is_hook" = 1 ] && exit 0
+      echo "memlayer: the bundled runtime cannot run on this machine (another architecture, or a damaged file) and no python3 was found. Reinstall the plugin: /plugin install memlayer@szcn" >&2
+      exit 3
+    fi
+    launch "$@"
+    rc=$?
+    ;;
+  esac
+fi
+[ "$is_hook" = 1 ] && exit 0
+exit "$rc"

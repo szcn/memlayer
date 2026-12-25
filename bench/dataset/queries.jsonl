@@ -1,0 +1,42 @@
+{"id":"q01","lang":"en","category":"technical_decision","text":"why do background jobs not use a message broker","relevant":["d-queue-broker"]}
+{"id":"q02","lang":"en","category":"technical_decision","text":"how is the public API versioned","relevant":["d-api-versioning"]}
+{"id":"q03","lang":"en","category":"technical_decision","text":"when are product images resized","relevant":["d-image-resize"]}
+{"id":"q04","lang":"tr","category":"technical_decision","text":"ödeme sağlayıcısı çağrısında zaman aşımı kaç saniye","relevant":["d-odeme-zaman-asimi"]}
+{"id":"q05","lang":"tr","category":"technical_decision","text":"stok ne zaman düşülüyor","relevant":["d-stok-kilidi"]}
+{"id":"q06","lang":"tr","category":"technical_decision","text":"sipariş bildirimi hangi sırayla gönderiliyor","relevant":["d-bildirim-kanali"]}
+{"id":"q07","lang":"en","category":"superseded_decision","text":"how long is the listing page cached now","relevant":["d-cache-ttl-v2"],"also_acceptable":["d-cache-ttl-v1"],"must_rank_above":[["d-cache-ttl-v2","d-cache-ttl-v1"]]}
+{"id":"q08","lang":"en","category":"superseded_decision","text":"how long does a login session last","relevant":["d-auth-session-v2"],"also_acceptable":["d-auth-session-v1"],"must_rank_above":[["d-auth-session-v2","d-auth-session-v1"]]}
+{"id":"q09","lang":"en","category":"superseded_decision","text":"what did we decide before about the thirty day login token","relevant":["d-auth-session-v1","d-auth-session-v2"]}
+{"id":"q10","lang":"tr","category":"superseded_decision","text":"sepet önbelleği neye göre tutuluyor","relevant":["d-onbellek-v2"],"also_acceptable":["d-onbellek-v1"],"must_rank_above":[["d-onbellek-v2","d-onbellek-v1"]]}
+{"id":"q11","lang":"tr","category":"superseded_decision","text":"kargo ücreti nasıl hesaplanıyor","relevant":["d-kargo-hesabi-v2"],"also_acceptable":["d-kargo-hesabi-v1"],"must_rank_above":[["d-kargo-hesabi-v2","d-kargo-hesabi-v1"]]}
+{"id":"q12","lang":"tr","category":"superseded_decision","text":"sabit kargo ücreti kararı neden kaldırıldı","relevant":["d-kargo-hesabi-v2","d-kargo-hesabi-v1"]}
+{"id":"q13","lang":"en","category":"team_rule","text":"how many approvals does a migration need","relevant":["t-review-two"]}
+{"id":"q14","lang":"en","category":"team_rule","text":"can we release on Friday","relevant":["t-no-friday"]}
+{"id":"q15","lang":"en","category":"team_rule","text":"are we allowed to copy production rows into fixtures","relevant":["t-test-data"]}
+{"id":"q16","lang":"tr","category":"team_rule","text":"dal adını nasıl vermeliyim","relevant":["t-dal-adi"]}
+{"id":"q17","lang":"tr","category":"team_rule","text":"inceleme isteğine ne kadar sürede yanıt verilir","relevant":["t-inceleme-suresi"]}
+{"id":"q18","lang":"tr","category":"team_rule","text":"parolayı depoya yazabilir miyim","relevant":["t-gizli-deger"]}
+{"id":"q19","lang":"en","category":"similar_concept","text":"throttling for partner integrations","relevant":["s-rate-limit-api"],"also_acceptable":["s-rate-limit-login"]}
+{"id":"q20","lang":"en","category":"similar_concept","text":"account lockout after wrong passwords","relevant":["s-rate-limit-login"]}
+{"id":"q21","lang":"en","category":"similar_concept","text":"toggling unfinished functionality on and off","relevant":["d-feature-flags"]}
+{"id":"q22","lang":"tr","category":"similar_concept","text":"veritabanının kopyası ne sıklıkla alınıyor","relevant":["s-yedek-db"],"also_acceptable":["s-yedek-dosya"]}
+{"id":"q23","lang":"tr","category":"similar_concept","text":"kullanıcının yüklediği belgeler kaybolursa geri getirilebilir mi","relevant":["s-yedek-dosya"]}
+{"id":"q24","lang":"tr","category":"similar_concept","text":"para tutarlarında küsurat nasıl ele alınıyor","relevant":["d-fiyat-yuvarlama"]}
+{"id":"q25","lang":"en","category":"error_code","text":"E4012","relevant":["e-E4012"]}
+{"id":"q26","lang":"en","category":"error_code","text":"what does E5107 mean","relevant":["e-E5107"]}
+{"id":"q27","lang":"en","category":"error_code","text":"PAY-0031","relevant":["e-PAY-0031"]}
+{"id":"q28","lang":"tr","category":"error_code","text":"K2204","relevant":["e-K2204"]}
+{"id":"q29","lang":"tr","category":"error_code","text":"S0917 hatası neden oluyor","relevant":["e-S0917"]}
+{"id":"q30","lang":"tr","category":"error_code","text":"E4410","relevant":["e-E4410"]}
+{"id":"q31","lang":"en","category":"short_phrase","text":"TTL","relevant":["d-cache-ttl-v2","d-cache-ttl-v1"]}
+{"id":"q32","lang":"en","category":"short_phrase","text":"API","relevant":["d-api-versioning","s-rate-limit-api"]}
+{"id":"q33","lang":"en","category":"short_phrase","text":"cursor","relevant":["d-pagination"]}
+{"id":"q34","lang":"tr","category":"short_phrase","text":"SMS","relevant":["d-bildirim-kanali"]}
+{"id":"q35","lang":"tr","category":"short_phrase","text":"desi","relevant":["d-kargo-hesabi-v2"]}
+{"id":"q36","lang":"tr","category":"short_phrase","text":"kuruş","relevant":["d-fiyat-yuvarlama"]}
+{"id":"q37","lang":"en","category":"irrelevant","text":"thanks, that looks good","relevant":[]}
+{"id":"q38","lang":"en","category":"irrelevant","text":"let us continue tomorrow morning","relevant":[]}
+{"id":"q39","lang":"en","category":"irrelevant","text":"can you tidy up the README a little","relevant":[]}
+{"id":"q40","lang":"tr","category":"irrelevant","text":"tamam, devam edelim","relevant":[]}
+{"id":"q41","lang":"tr","category":"irrelevant","text":"yarın sabah bakarız","relevant":[]}
+{"id":"q42","lang":"tr","category":"irrelevant","text":"bir kahve molası verelim","relevant":[]}

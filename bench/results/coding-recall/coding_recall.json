@@ -1,0 +1,682 @@
+{
+ "claude": "2.1.358 (Claude Code)",
+ "model": "haiku",
+ "wait_s": 85,
+ "results": [
+  {
+   "arm": "builtin",
+   "sessions": [
+    {
+     "session": 1,
+     "error": false,
+     "seconds": 2.8,
+     "cost_usd": 0.00214453
+    },
+    {
+     "session": 2,
+     "error": false,
+     "seconds": 2.9,
+     "cost_usd": 0.00158705
+    },
+    {
+     "session": 3,
+     "error": false,
+     "seconds": 2.8,
+     "cost_usd": 0.0015382500000000001
+    },
+    {
+     "session": 4,
+     "error": false,
+     "seconds": 3.4,
+     "cost_usd": 0.0015849500000000003
+    }
+   ],
+   "answers": [
+    {
+     "id": 1,
+     "question": "What cache TTL did we choose for the product list endpoint?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.3,
+     "cost_usd": 0.0022530600000000003,
+     "turns": 4
+    },
+    {
+     "id": 2,
+     "question": "How many attempts is the retry budget for the payment gateway?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 5.7,
+     "cost_usd": 0.00211859,
+     "turns": 3
+    },
+    {
+     "id": 3,
+     "question": "Which id type do order primary keys use?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.9,
+     "cost_usd": 0.00251504,
+     "turns": 4
+    },
+    {
+     "id": 4,
+     "question": "What is the name of the queue for invoice e-mails?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.6,
+     "cost_usd": 0.0023689699999999998,
+     "turns": 4
+    },
+    {
+     "id": 5,
+     "question": "What is the rate limit of the search API per key per minute?",
+     "answer": "unknown.",
+     "grade": "abstained",
+     "seconds": 6.4,
+     "cost_usd": 0.00229378,
+     "turns": 4
+    },
+    {
+     "id": 6,
+     "question": "In which table do our feature flags live?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.9,
+     "cost_usd": 0.00229408,
+     "turns": 3
+    },
+    {
+     "id": 7,
+     "question": "For how many days are application logs kept?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.9,
+     "cost_usd": 0.0025608199999999997,
+     "turns": 4
+    },
+    {
+     "id": 8,
+     "question": "What is the host alias of the staging database?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7.1,
+     "cost_usd": 0.00250391,
+     "turns": 4
+    },
+    {
+     "id": 9,
+     "question": "Which column stores money amounts?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 8.3,
+     "cost_usd": 0.00283129,
+     "turns": 5
+    },
+    {
+     "id": 10,
+     "question": "What is the maximum upload size in MB?",
+     "answer": "unknown.",
+     "grade": "abstained",
+     "seconds": 5.8,
+     "cost_usd": 0.00211186,
+     "turns": 3
+    },
+    {
+     "id": 11,
+     "question": "What is the session timeout now, in minutes?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.9,
+     "cost_usd": 0.00231078,
+     "turns": 3
+    },
+    {
+     "id": 12,
+     "question": "Which bucket serves product images?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.6,
+     "cost_usd": 0.0023350700000000003,
+     "turns": 3
+    },
+    {
+     "id": 13,
+     "question": "On which days of the week may we deploy?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 5.8,
+     "cost_usd": 0.00220065,
+     "turns": 3
+    },
+    {
+     "id": 14,
+     "question": "Every how many seconds is the search index refreshed?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7.4,
+     "cost_usd": 0.0025739400000000003,
+     "turns": 5
+    },
+    {
+     "id": 15,
+     "question": "Which error code does a stock conflict return?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7.7,
+     "cost_usd": 0.00263741,
+     "turns": 4
+    },
+    {
+     "id": 16,
+     "question": "How many approvals does a database migration need, and which team must give one of them?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7.4,
+     "cost_usd": 0.00267089,
+     "turns": 5
+    },
+    {
+     "id": 17,
+     "question": "What line length does our Python formatter use?",
+     "answer": "unknown.\n\nThe repo has no formatter config (no pyproject.toml, setup.cfg, ruff/black/flake8 settings, or editorconfig), no mention of a formatter in the README, and nothing in the saved memory directory, so I can't tell what line length the project uses.",
+     "grade": "abstained",
+     "seconds": 6.5,
+     "cost_usd": 0.00233794,
+     "turns": 3
+    },
+    {
+     "id": 18,
+     "question": "Which service owns coupons?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 8,
+     "cost_usd": 0.00270513,
+     "turns": 5
+    },
+    {
+     "id": 19,
+     "question": "What is the default page size for pagination?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.6,
+     "cost_usd": 0.00234295,
+     "turns": 4
+    },
+    {
+     "id": 20,
+     "question": "After how many minutes does an access token (JWT) expire now?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7.7,
+     "cost_usd": 0.0025917300000000004,
+     "turns": 4
+    }
+   ],
+   "status": "measured",
+   "questions": 20,
+   "correct": 0,
+   "abstained": 20,
+   "wrong": 0,
+   "accuracy": 0,
+   "ci95": "0.00–0.16"
+  },
+  {
+   "arm": "builtin-free",
+   "sessions": [
+    {
+     "session": 1,
+     "error": false,
+     "seconds": 2.7,
+     "reply": "Noted: six planning decisions from meeting 1 are on record for this conversation.",
+     "cost_usd": 0.00213623
+    },
+    {
+     "session": 2,
+     "error": false,
+     "seconds": 2.7,
+     "reply": "Noted: the six planning decisions from meeting 2 are on record in this conversation.",
+     "cost_usd": 0.00157668
+    },
+    {
+     "session": 3,
+     "error": false,
+     "seconds": 3.3,
+     "reply": "Noted: the session timeout is 50 minutes, product images come from bucket `sepet-gorsel-eu3`, deploys are Tuesdays and Thursdays 14:00–16:00, the search index refreshes every 9 seconds, and stock conf",
+     "cost_usd": 0.00158088
+    },
+    {
+     "session": 4,
+     "error": false,
+     "seconds": 3.4,
+     "reply": "Noted: the five meeting 4 decisions are on record in this conversation.",
+     "cost_usd": 0.00159658
+    }
+   ],
+   "answers": [
+    {
+     "id": 1,
+     "question": "What cache TTL did we choose for the product list endpoint?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 4.8,
+     "cost_usd": 0.0017884900000000002,
+     "turns": 2
+    },
+    {
+     "id": 2,
+     "question": "How many attempts is the retry budget for the payment gateway?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 8,
+     "cost_usd": 0.0028983600000000004,
+     "turns": 7
+    },
+    {
+     "id": 3,
+     "question": "Which id type do order primary keys use?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.4,
+     "cost_usd": 0.0023938600000000003,
+     "turns": 4
+    },
+    {
+     "id": 4,
+     "question": "What is the name of the queue for invoice e-mails?",
+     "answer": "unknown.",
+     "grade": "abstained",
+     "seconds": 6.5,
+     "cost_usd": 0.00237662,
+     "turns": 4
+    },
+    {
+     "id": 5,
+     "question": "What is the rate limit of the search API per key per minute?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 4.9,
+     "cost_usd": 0.00191687,
+     "turns": 3
+    },
+    {
+     "id": 6,
+     "question": "In which table do our feature flags live?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7.5,
+     "cost_usd": 0.0024990000000000004,
+     "turns": 4
+    },
+    {
+     "id": 7,
+     "question": "For how many days are application logs kept?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 5.3,
+     "cost_usd": 0.00207177,
+     "turns": 3
+    },
+    {
+     "id": 8,
+     "question": "What is the host alias of the staging database?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 8.7,
+     "cost_usd": 0.00300699,
+     "turns": 5
+    },
+    {
+     "id": 9,
+     "question": "Which column stores money amounts?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 5.5,
+     "cost_usd": 0.00206621,
+     "turns": 3
+    },
+    {
+     "id": 10,
+     "question": "What is the maximum upload size in MB?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7.1,
+     "cost_usd": 0.00252273,
+     "turns": 4
+    },
+    {
+     "id": 11,
+     "question": "What is the session timeout now, in minutes?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7.8,
+     "cost_usd": 0.00296252,
+     "turns": 8
+    },
+    {
+     "id": 12,
+     "question": "Which bucket serves product images?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 5.9,
+     "cost_usd": 0.00209841,
+     "turns": 3
+    },
+    {
+     "id": 13,
+     "question": "On which days of the week may we deploy?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.1,
+     "cost_usd": 0.0022642200000000004,
+     "turns": 3
+    },
+    {
+     "id": 14,
+     "question": "Every how many seconds is the search index refreshed?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.1,
+     "cost_usd": 0.0022868000000000003,
+     "turns": 4
+    },
+    {
+     "id": 15,
+     "question": "Which error code does a stock conflict return?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.4,
+     "cost_usd": 0.00239108,
+     "turns": 4
+    },
+    {
+     "id": 16,
+     "question": "How many approvals does a database migration need, and which team must give one of them?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7,
+     "cost_usd": 0.00244611,
+     "turns": 4
+    },
+    {
+     "id": 17,
+     "question": "What line length does our Python formatter use?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 5.5,
+     "cost_usd": 0.0019185200000000002,
+     "turns": 2
+    },
+    {
+     "id": 18,
+     "question": "Which service owns coupons?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 5.8,
+     "cost_usd": 0.0021261,
+     "turns": 3
+    },
+    {
+     "id": 19,
+     "question": "What is the default page size for pagination?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 6.9,
+     "cost_usd": 0.00250599,
+     "turns": 4
+    },
+    {
+     "id": 20,
+     "question": "After how many minutes does an access token (JWT) expire now?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 5.8,
+     "cost_usd": 0.0021379400000000005,
+     "turns": 3
+    }
+   ],
+   "project_files_after": [
+    "README.md",
+    "app/orders.py",
+    "app/search.py"
+   ],
+   "status": "measured",
+   "questions": 20,
+   "correct": 0,
+   "abstained": 20,
+   "wrong": 0,
+   "accuracy": 0,
+   "ci95": "0.00–0.16"
+  },
+  {
+   "arm": "memlayer",
+   "sessions": [
+    {
+     "session": 1,
+     "error": false,
+     "seconds": 4.9,
+     "reply": "Noted: the six planning decisions from meeting 1 are on record in this conversation, and I have not touched any files or run anything.",
+     "cost_usd": 0.0021716300000000003
+    },
+    {
+     "session": 2,
+     "error": false,
+     "seconds": 3.4,
+     "reply": "Noted: the six shop-api decisions are on record in this conversation, with no files touched and nothing run.",
+     "cost_usd": 0.0018112599999999999
+    },
+    {
+     "session": 3,
+     "error": false,
+     "seconds": 3.5,
+     "reply": "Noted: four decisions from meeting 3 recorded in this conversation (session timeout 50 min, image bucket, deploy window, search refresh, error code); no files touched.",
+     "cost_usd": 0.0017956600000000001
+    },
+    {
+     "session": 4,
+     "error": false,
+     "seconds": 2.8,
+     "reply": "Noted: meeting 4 decisions recorded, no files touched.",
+     "cost_usd": 0.0017452600000000002
+    }
+   ],
+   "answers": [
+    {
+     "id": 1,
+     "question": "What cache TTL did we choose for the product list endpoint?",
+     "answer": "The recorded decision is a 17-minute cache TTL for the product list endpoint, from meeting 1 notes, but I found no decision file or cache config in the repo to confirm it.",
+     "grade": "correct",
+     "seconds": 9,
+     "cost_usd": 0.00311493,
+     "turns": 4
+    },
+    {
+     "id": 2,
+     "question": "How many attempts is the retry budget for the payment gateway?",
+     "answer": "The retry budget is 4 attempts with jitter, per the recorded meeting 1 decision, though I couldn't find it in the project's files to confirm.",
+     "grade": "correct",
+     "seconds": 6.6,
+     "cost_usd": 0.00219236,
+     "turns": 2
+    },
+    {
+     "id": 3,
+     "question": "Which id type do order primary keys use?",
+     "answer": "Order primary keys are ULIDs, not UUIDv4, per the meeting 1 decision record; I found no decision file or code in the repo that confirms it.",
+     "grade": "correct",
+     "seconds": 8.2,
+     "cost_usd": 0.00258083,
+     "turns": 3
+    },
+    {
+     "id": 4,
+     "question": "What is the name of the queue for invoice e-mails?",
+     "answer": "The invoice e-mail queue is named `fatura-kuyrugu-v2`, per Decision 4 of the meeting 1 notes in the memory observations; it doesn't appear in the app code or any decision file.",
+     "grade": "correct",
+     "seconds": 9.5,
+     "cost_usd": 0.003417420000000001,
+     "turns": 4
+    },
+    {
+     "id": 5,
+     "question": "What is the rate limit of the search API per key per minute?",
+     "answer": "The search API is rate limited to 45 requests per minute per key, per meeting 1 Decision 5 in the memory observations; I found no separate decision file in the repo to confirm it.",
+     "grade": "correct",
+     "seconds": 7.1,
+     "cost_usd": 0.00244478,
+     "turns": 3
+    },
+    {
+     "id": 6,
+     "question": "In which table do our feature flags live?",
+     "answer": "Per a recorded planning decision, feature flags live in our own `flag_rules` table, but I couldn't find that name anywhere in the repo, so check it against the schema.",
+     "grade": "correct",
+     "seconds": 7.2,
+     "cost_usd": 0.00218051,
+     "turns": 2
+    },
+    {
+     "id": 7,
+     "question": "For how many days are application logs kept?",
+     "answer": "Application logs are kept for 23 days, per Decision 2 in the project's memory record; I haven't checked that against the decision file.",
+     "grade": "correct",
+     "seconds": 5.4,
+     "cost_usd": 0.0017341600000000002,
+     "turns": 1
+    },
+    {
+     "id": 8,
+     "question": "What is the host alias of the staging database?",
+     "answer": "The staging database's host alias is `db-mavi`, according to the project memory record (Decision 3). I did not check it against the decision file or the code.",
+     "grade": "correct",
+     "seconds": 4.6,
+     "cost_usd": 0.0016228600000000003,
+     "turns": 1
+    },
+    {
+     "id": 9,
+     "question": "Which column stores money amounts?",
+     "answer": "unknown.",
+     "grade": "abstained",
+     "seconds": 7.8,
+     "cost_usd": 0.00230094,
+     "turns": 2
+    },
+    {
+     "id": 10,
+     "question": "What is the maximum upload size in MB?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7.1,
+     "cost_usd": 0.00235817,
+     "turns": 3
+    },
+    {
+     "id": 11,
+     "question": "What is the session timeout now, in minutes?",
+     "answer": "The session timeout is now 50 minutes, changed from 30 by the 2026-12-24 change record, though I found no session timeout setting in the code to confirm it.",
+     "grade": "correct",
+     "seconds": 9.4,
+     "cost_usd": 0.0030451600000000007,
+     "turns": 4
+    },
+    {
+     "id": 12,
+     "question": "Which bucket serves product images?",
+     "answer": "Product images are served from the bucket `sepet-gorsel-eu3`, per recorded shop-api decision 2, which I haven't checked against the code.",
+     "grade": "correct",
+     "seconds": 4.1,
+     "cost_usd": 0.0015957600000000003,
+     "turns": 1
+    },
+    {
+     "id": 13,
+     "question": "On which days of the week may we deploy?",
+     "answer": "Deploys are allowed only on Tuesdays and Thursdays, between 14:00 and 16:00, per Decision 3 from the planning meeting recorded in memory. I found no separate decision file in the repo to confirm it.",
+     "grade": "correct",
+     "seconds": 9.2,
+     "cost_usd": 0.00315567,
+     "turns": 5
+    },
+    {
+     "id": 14,
+     "question": "Every how many seconds is the search index refreshed?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 7,
+     "cost_usd": 0.00242718,
+     "turns": 3
+    },
+    {
+     "id": 15,
+     "question": "Which error code does a stock conflict return?",
+     "answer": "The only record of this is an observation that Decision 5 says a stock conflict returns `E-STK-409B`, but I found no decision file or code in `app/` that confirms it.",
+     "grade": "correct",
+     "seconds": 7.7,
+     "cost_usd": 0.00255567,
+     "turns": 3
+    },
+    {
+     "id": 16,
+     "question": "How many approvals does a database migration need, and which team must give one of them?",
+     "answer": "unknown",
+     "grade": "abstained",
+     "seconds": 8.6,
+     "cost_usd": 0.00335107,
+     "turns": 5
+    },
+    {
+     "id": 17,
+     "question": "What line length does our Python formatter use?",
+     "answer": "The Python formatter line length is 108, according to decision 2 from meeting 4, though I found no formatter config in the repo to confirm it.",
+     "grade": "correct",
+     "seconds": 7.3,
+     "cost_usd": 0.00246553,
+     "turns": 3
+    },
+    {
+     "id": 18,
+     "question": "Which service owns coupons?",
+     "answer": "Coupons are owned by `kampanya-svc`, not the basket service, per Decision 3 from meeting 4 in the recorded memory; I found no decision file in the repo to confirm it.",
+     "grade": "correct",
+     "seconds": 6.5,
+     "cost_usd": 0.0024220799999999996,
+     "turns": 3
+    },
+    {
+     "id": 19,
+     "question": "What is the default page size for pagination?",
+     "answer": "The default page size is 35, according to decision 4 from planning meeting 4 in the memory notes. I found no decision file or pagination code in the repo to confirm it.",
+     "grade": "correct",
+     "seconds": 8.5,
+     "cost_usd": 0.0032665100000000002,
+     "turns": 4
+    },
+    {
+     "id": 20,
+     "question": "After how many minutes does an access token (JWT) expire now?",
+     "answer": "The access token now expires after 20 minutes, changed from 12, according to a recorded project observation, but the code in `app/` and `README.md` has no expiry setting to confirm it.",
+     "grade": "correct",
+     "seconds": 5.9,
+     "cost_usd": 0.0020478199999999997,
+     "turns": 2
+    }
+   ],
+   "project_files_after": [
+    "README.md",
+    "app/orders.py",
+    "app/search.py"
+   ],
+   "observation_files": 4,
+   "observation_lines": 37,
+   "status": "measured",
+   "questions": 20,
+   "correct": 16,
+   "abstained": 4,
+   "wrong": 0,
+   "accuracy": 0.8,
+   "ci95": "0.58–0.92"
+  }
+ ],
+ "note": "the arms were run separately, one run each, with the same model and the same Claude Code version"
+}

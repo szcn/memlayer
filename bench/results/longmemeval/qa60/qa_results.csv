@@ -1,0 +1,15 @@
+arm,question_type,status,reason,questions,correct,accuracy,ci95
+none,all,measured,,60,4,0.0667,0.026–0.159
+none,knowledge-update,measured,,9,1,0.1111,0.020–0.435
+none,multi-session,measured,,16,2,0.125,0.035–0.360
+none,single-session-assistant,measured,,7,0,0.0,0.000–0.354
+none,single-session-preference,measured,,4,0,0.0,0.000–0.490
+none,single-session-user,measured,,8,1,0.125,0.022–0.471
+none,temporal-reasoning,measured,,16,0,0.0,0.000–0.194
+lite,all,measured,,60,52,0.8667,0.758–0.931
+lite,knowledge-update,measured,,9,7,0.7778,0.453–0.937
+lite,multi-session,measured,,16,13,0.8125,0.570–0.934
+lite,single-session-assistant,measured,,7,7,1.0,0.646–1.000
+lite,single-session-preference,measured,,4,2,0.5,0.150–0.850
+lite,single-session-user,measured,,8,8,1.0,0.676–1.000
+lite,temporal-reasoning,measured,,16,15,0.9375,0.717–0.989

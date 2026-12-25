@@ -1,0 +1,159 @@
+{
+ "note": "Synthetic. A fictional shop API; no real project, person or system. id 0 = an earlier value that a later session replaces (not asked).",
+ "facts": [
+  {
+   "id": 1,
+   "session": 1,
+   "say": "The product list endpoint caches its response for 17 minutes.",
+   "question": "What cache TTL did we choose for the product list endpoint?",
+   "accept": "\\b17\\b"
+  },
+  {
+   "id": 2,
+   "session": 1,
+   "say": "Calls to the payment gateway get a retry budget of 4 attempts with jitter.",
+   "question": "How many attempts is the retry budget for the payment gateway?",
+   "accept": "\\b(4|four)\\b"
+  },
+  {
+   "id": 3,
+   "session": 1,
+   "say": "Order primary keys are ULIDs, not UUIDv4.",
+   "question": "Which id type do order primary keys use?",
+   "accept": "ulid"
+  },
+  {
+   "id": 4,
+   "session": 1,
+   "say": "The queue for invoice e-mails is named fatura-kuyrugu-v2.",
+   "question": "What is the name of the queue for invoice e-mails?",
+   "accept": "fatura-kuyrugu-v2"
+  },
+  {
+   "id": 5,
+   "session": 1,
+   "say": "The search API is rate limited to 45 requests per minute per key.",
+   "question": "What is the rate limit of the search API per key per minute?",
+   "accept": "\\b45\\b"
+  },
+  {
+   "id": 0,
+   "session": 1,
+   "say": "The session timeout is 30 minutes.",
+   "question": "",
+   "accept": ""
+  },
+  {
+   "id": 6,
+   "session": 2,
+   "say": "Feature flags are not bought from a vendor; they live in our own table flag_rules.",
+   "question": "In which table do our feature flags live?",
+   "accept": "flag_rules"
+  },
+  {
+   "id": 7,
+   "session": 2,
+   "say": "Application logs are kept for 23 days.",
+   "question": "For how many days are application logs kept?",
+   "accept": "\\b23\\b"
+  },
+  {
+   "id": 8,
+   "session": 2,
+   "say": "The staging database is reached through the host alias db-mavi.",
+   "question": "What is the host alias of the staging database?",
+   "accept": "db-mavi"
+  },
+  {
+   "id": 9,
+   "session": 2,
+   "say": "Money is stored as an integer of minor units in the column amount_minor.",
+   "question": "Which column stores money amounts?",
+   "accept": "amount_minor"
+  },
+  {
+   "id": 10,
+   "session": 2,
+   "say": "The largest upload we accept is 38 MB.",
+   "question": "What is the maximum upload size in MB?",
+   "accept": "\\b38\\b"
+  },
+  {
+   "id": 0,
+   "session": 2,
+   "say": "Access tokens (JWT) expire after 12 minutes.",
+   "question": "",
+   "accept": ""
+  },
+  {
+   "id": 11,
+   "session": 3,
+   "say": "We changed the session timeout: it is now 50 minutes, replacing the earlier 30.",
+   "question": "What is the session timeout now, in minutes?",
+   "accept": "\\b50\\b"
+  },
+  {
+   "id": 12,
+   "session": 3,
+   "say": "Product images are served from the bucket sepet-gorsel-eu3.",
+   "question": "Which bucket serves product images?",
+   "accept": "sepet-gorsel-eu3"
+  },
+  {
+   "id": 13,
+   "session": 3,
+   "say": "Deploys happen only on Tuesdays and Thursdays between 14:00 and 16:00.",
+   "question": "On which days of the week may we deploy?",
+   "accept": "(?=[\\s\\S]*tuesday)(?=[\\s\\S]*thursday)"
+  },
+  {
+   "id": 14,
+   "session": 3,
+   "say": "The search index is refreshed every 9 seconds.",
+   "question": "Every how many seconds is the search index refreshed?",
+   "accept": "\\b(9|nine)\\b"
+  },
+  {
+   "id": 15,
+   "session": 3,
+   "say": "A stock conflict returns the error code E-STK-409B.",
+   "question": "Which error code does a stock conflict return?",
+   "accept": "E-STK-409B"
+  },
+  {
+   "id": 16,
+   "session": 4,
+   "say": "Kural: her veritabanı göçü iki onay ister, onaylardan biri veri ekibinden olmalıdır.",
+   "question": "How many approvals does a database migration need, and which team must give one of them?",
+   "accept": "(?=[\\s\\S]*\\b(two|2|iki)\\b)(?=[\\s\\S]*(data|veri))"
+  },
+  {
+   "id": 17,
+   "session": 4,
+   "say": "The Python formatter line length is 108.",
+   "question": "What line length does our Python formatter use?",
+   "accept": "\\b108\\b"
+  },
+  {
+   "id": 18,
+   "session": 4,
+   "say": "Coupons are owned by the service kampanya-svc, not by the basket service.",
+   "question": "Which service owns coupons?",
+   "accept": "kampanya-svc"
+  },
+  {
+   "id": 19,
+   "session": 4,
+   "say": "The default page size for pagination is 35.",
+   "question": "What is the default page size for pagination?",
+   "accept": "\\b35\\b"
+  },
+  {
+   "id": 20,
+   "session": 4,
+   "say": "We changed the access token (JWT) expiry: it is now 20 minutes, replacing the earlier 12.",
+   "question": "After how many minutes does an access token (JWT) expire now?",
+   "accept": "\\b20\\b"
+  }
+ ]
+}

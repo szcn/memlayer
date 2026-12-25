@@ -1,0 +1,98 @@
+{
+  "_comment": "Command templates for a project install, install.py install <project> (retrieval profiles lite / standard / advanced; search --meta returns {results, retrieval}). Placeholders: {source} memlayer checkout, {project} temporary project, {query}, {n}.",
+  "install": [
+    "python3",
+    "-I",
+    "{source}/install.py",
+    "install",
+    "{project}"
+  ],
+  "index": [
+    "python3",
+    "{project}/tools/memlayer/memory.py",
+    "index",
+    "--seconds",
+    "{index_seconds}"
+  ],
+  "search": [
+    "python3",
+    "{project}/tools/memlayer/memory.py",
+    "search",
+    "{query}",
+    "--json",
+    "--meta",
+    "-n",
+    "{n}"
+  ],
+  "hook_prompt": [
+    "python3",
+    "{project}/tools/memlayer/hooks.py",
+    "UserPromptSubmit"
+  ],
+  "profile_file": ".claude/memlayer.json",
+  "profile_set": {
+    "decisions_dir": "docs/decisions"
+  },
+  "corpus_dir": "docs/decisions",
+  "result_path_field": "path",
+  "result_lists_field": "lists",
+  "semantic_list_name": "meaning",
+  "recall_item_prefix": "- [",
+  "base_env": {
+    "MEMLAYER_ENABLED": "1"
+  },
+  "data_dir_env": "MEMLAYER_DATA_DIR",
+  "profiles": {
+    "lite": {
+      "available": true,
+      "env": {
+        "MEMLAYER_RETRIEVAL_PROFILE": "lite"
+      },
+      "requires_model": null,
+      "auto_recall": false
+    },
+    "standard": {
+      "available": true,
+      "env": {
+        "MEMLAYER_RETRIEVAL_PROFILE": "standard",
+        "MEMLAYER_EMBED_MODEL": "bge-m3"
+      },
+      "requires_model": "bge-m3",
+      "auto_recall": true
+    },
+    "advanced": {
+      "available": true,
+      "env": {
+        "MEMLAYER_RETRIEVAL_PROFILE": "advanced",
+        "MEMLAYER_RERANK_MODE": "always",
+        "MEMLAYER_EMBED_MODEL": "bge-m3"
+      },
+      "requires_model": "bge-m3",
+      "requires_reranker": true,
+      "auto_recall": true
+    },
+    "advanced_conditional": {
+      "available": true,
+      "env": {
+        "MEMLAYER_RETRIEVAL_PROFILE": "advanced",
+        "MEMLAYER_RERANK_MODE": "uncertain",
+        "MEMLAYER_EMBED_MODEL": "bge-m3"
+      },
+      "requires_model": "bge-m3",
+      "requires_reranker": true,
+      "auto_recall": true
+    }
+  },
+  "reranker_start": [
+    "python3",
+    "{project}/tools/memlayer/memory.py",
+    "reranker",
+    "probe"
+  ],
+  "reranker_stop": [
+    "python3",
+    "{project}/tools/memlayer/memory.py",
+    "reranker",
+    "stop"
+  ]
+}
