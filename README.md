@@ -21,7 +21,7 @@ and handed back, with its source, when it matters.
 
 <br>
 
-<img src="docs/assets/memory-flow.svg" alt="Animated diagram: hooks send the conversation to a background observer, records land in .memlayer/ and a SQLite index, a related prompt gets records back with their source, and the next window resumes after compaction." width="900">
+<img src="docs/assets/hero.svg" alt="Monday, session one: the user says the refund window is now 14 days, 7 for electronics. In the background Memlayer writes it as a decision in observations.md and indexes it in SQLite. Tuesday, a new session asks for the refund window; the record comes back with its source before Claude answers 14 days, 7 for electronics." width="900">
 
 </div>
 
@@ -77,6 +77,11 @@ Records stay in `<project>/.memlayer/`, git-ignored.
 
 ## Features
 
+<p align="center"><img src="docs/assets/features.svg" alt="Six features: observations and reflections, hybrid search, automatic recall, sessions that see each other, output compression, safe by default; plus ten switches that each turn a feature off." width="900"></p>
+
+<details>
+<summary>The same list as text</summary>
+
 - **Observations and reflections**: a background observer turns each session into short
   observation lines and, from time to time, a reflection that rewrites them.
 - **Hybrid search**: FTS5 words, trigram word parts and rank fusion (RRF); optional local
@@ -91,6 +96,8 @@ Records stay in `<project>/.memlayer/`, git-ignored.
   only ever reads its own data root.
 - **Ten switches**: every feature can be turned off on its own; a switched-off hook exits in the
   shell before Python starts.
+
+</details>
 
 ## Quick start
 
