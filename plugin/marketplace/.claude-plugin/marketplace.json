@@ -1,6 +1,6 @@
 {
   "name": "szcn",
-  "description": "Local test marketplace for the Memlayer plugin",
+  "description": "Memlayer: a local, file-based memory layer for Claude Code sessions",
   "owner": {
     "name": "szcn"
   },
