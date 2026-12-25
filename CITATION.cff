@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Memlayer in your work, please cite it as below."
+title: "Memlayer: local, file-based memory for Claude Code"
+type: software
+authors:
+  - given-names: Sezai
+    family-names: Can
+repository-code: "https://github.com/szcn/memlayer"
+license: MIT
+version: 0.2.0
+date-released: 2026-12-25
+keywords:
+  - claude-code
+  - agent-memory
+  - llm-memory
+  - sqlite
+  - fts5
+  - hybrid-search
