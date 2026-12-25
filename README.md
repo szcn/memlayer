@@ -110,7 +110,7 @@ Records stay in `<project>/.memlayer/`, git-ignored.
 
 ## Quick start
 
-<p align="center"><img src="docs/assets/quickstart.svg" alt="Two ways in. Option A, Claude Code plugin, for you: build the package, add the local marketplace, install memlayer@szcn, run /memlayer:setup; memory is on by default. Option B, project install, for a team: clone, run install.py on the project, each person runs memory.py on, then index. Both use the same engine and data root." width="900"></p>
+<p align="center"><img src="docs/assets/quickstart.svg" alt="Two ways in. Option A, Claude Code plugin, for you: install memlayer from GitHub with one command, run /memlayer:setup, check with /memlayer:status; memory is on by default. Option B, project install, for a team: clone, run install.py on the project, each person runs memory.py on, then index. Both use the same engine and data root." width="900"></p>
 
 Two ways in. Both run the same engine on the same data root, so a project can switch from one
 to the other without touching its records. Open the one you want; every command has a copy button.
@@ -120,51 +120,44 @@ to the other without touching its records. Open the one you want; every command 
 
 <br>
 
-**1 · Clone and build** (shell, once per version; writes `dist/szcn/`)
-
-```bash
-git clone https://github.com/szcn/memlayer.git
-cd memlayer
-python3 scripts/build_plugin.py
-```
-
-**2 · Add the marketplace** (in Claude Code)
+**1 · Install from GitHub** (in Claude Code)
 
 ```text
-/plugin marketplace add /absolute/path/to/memlayer/dist/szcn
+/plugin install memlayer --marketplace szcn/memlayer
 ```
 
-**3 · Install**
-
-```text
-/plugin install memlayer@szcn
-```
-
-**4 · Set up**
+**2 · Set up**
 
 ```text
 /memlayer:setup
 ```
 
-The build needs any Python 3.9+ on the build machine only. It fetches a pinned CPython runtime
-(python-build-standalone, checked by size and SHA-256) unless you pass `--no-runtime`.
-From a shell, steps 2 and 3 are `claude plugin marketplace add <path>` and
-`claude plugin install memlayer@szcn`. To try it for one session without installing anything:
+Step 1 adds this repository as the marketplace `szcn` and installs `memlayer@szcn`. Nothing is
+cloned or built by you: Claude Code downloads the release package for macOS on Apple Silicon
+(a zip of about 15 MB that carries its own CPython and SQLite) and refuses it unless it matches the
+SHA-256 pinned in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
+The one-command form needs Claude Code 2.1.275 or later; from a shell, or on an older version,
+the same is two commands:
 
 ```bash
-claude --plugin-dir /absolute/path/to/memlayer/dist/szcn/plugins/memlayer
+claude plugin marketplace add szcn/memlayer
+claude plugin install memlayer@szcn
 ```
 
-> [!TIP]
-> **Skip the build:** the [latest release](https://github.com/szcn/memlayer/releases/latest)
-> carries the same package prebuilt for macOS on Apple Silicon. Extract it
-> (`tar -xzf memlayer-*-macos-arm64.tar.gz` gives `./szcn/`) and use that folder in step 2.
-> Building from a clone is the tested path; a browser-downloaded archive is not tested yet
-> (Gatekeeper and code signing are unchecked).
-
 > [!NOTE]
-> Installing straight from GitHub (`/plugin marketplace add szcn/memlayer`) is **not available
-> yet**: the marketplace manifest points to a package on your machine.
+> **Install from GitHub** is new in 0.3.0. The package is not code-signed or notarised, and
+> other platforms get no bundled runtime: see
+> [supported platforms](docs/plugin.md#supported-platforms).
+
+> [!TIP]
+> **Build it yourself instead:** `git clone https://github.com/szcn/memlayer.git`, run
+> `python3 scripts/build_plugin.py` (any Python 3.9+, on the build machine only; it fetches a
+> pinned CPython runtime, checked by size and SHA-256), then
+> `/plugin marketplace add /absolute/path/to/memlayer/dist/szcn` and
+> `/plugin install memlayer@szcn`. The [latest release](https://github.com/szcn/memlayer/releases/latest)
+> also carries that folder prebuilt (`tar -xzf memlayer-*-macos-arm64.tar.gz` gives `./szcn/`).
+> To try the plugin for one session without installing anything:
+> `claude --plugin-dir /absolute/path/to/memlayer/dist/szcn/plugins/memlayer`.
 
 Commands, profiles, update and removal: [`docs/plugin.md`](docs/plugin.md).
 

@@ -1,7 +1,7 @@
 {
   "name": "memlayer",
   "displayName": "Memlayer",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Local session memory for Claude Code: observations, reflections, context recovery after compaction, sourced search and recall, session board and progress notes. Data stays in the project (.memlayer/).",
   "author": {
     "name": "szcn"

@@ -9,7 +9,7 @@
       "name": "memlayer",
       "source": "./plugins/memlayer",
       "description": "Local session memory for Claude Code (Lite works with no model and no network)",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }
