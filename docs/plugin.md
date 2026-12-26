@@ -1,17 +1,40 @@
 # Memlayer as a Claude Code plugin
 
-Plugin name `memlayer`, local marketplace `szcn`. This page is the quick start, the command
-list, and how to build, verify, update and remove it.
+Plugin name `memlayer`, marketplace `szcn`. This page is the quick start, the command list, and
+how to build, verify, update, release and remove it.
 
 ## Quick start
 
-Build the package (once per version; needs any Python 3.9+ on the build machine only):
+Install from GitHub, in Claude Code (2.1.275 or later for the one-command form):
+
+```text
+/plugin install memlayer --marketplace szcn/memlayer
+/memlayer:setup
+```
+
+From a shell, or on an older version, the same is two commands:
+
+```bash
+claude plugin marketplace add szcn/memlayer
+claude plugin install memlayer@szcn
+```
+
+What happens: the repository is the marketplace. Its
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) lists one plugin whose
+source is the release zip of this version
+(`memlayer-<version>-macos-arm64.zip`, about 15 MB), pinned by SHA-256. Claude Code clones the
+repository for the catalog, downloads the zip when you install, refuses it if the digest does
+not match, and unpacks it into its plugin cache. You run the install command; nothing is fetched
+before that, and nothing after it without your yes (see
+[Retrieval profiles and models](#retrieval-profiles-and-models)).
+
+### Or build it yourself
+
+The same package from a clone (once per version; needs any Python 3.9+ on the build machine only):
 
 ```bash
 python3 scripts/build_plugin.py          # writes dist/szcn/ (marketplace) with plugins/memlayer/
 ```
-
-Add the marketplace, then install — two separate steps:
 
 ```text
 /plugin marketplace add <absolute path to dist/szcn>
@@ -19,9 +42,13 @@ Add the marketplace, then install — two separate steps:
 /memlayer:setup
 ```
 
-From a shell the same is `claude plugin marketplace add <path>` and
-`claude plugin install memlayer@szcn`. To try it for one session without installing anything:
-`claude --plugin-dir <path to dist/szcn/plugins/memlayer>`.
+The folder a release's `memlayer-<version>-macos-arm64.tar.gz` unpacks to (`./szcn/`) is that
+same `dist/szcn`. Both marketplaces are named `szcn`, so a machine has one of them at a time:
+to move from a local folder to GitHub, run `claude plugin marketplace remove szcn` first (it
+uninstalls the plugin; project data stays), then install from GitHub.
+
+To try the plugin for one session without installing anything:
+`claude --plugin-dir <path to dist/szcn/plugins/memlayer>` (the release zip works there too).
 
 Nothing else is needed for the Lite profile: the package carries its own runtime (CPython with
 its own SQLite). No system Python, Homebrew, `sqlite3` command, Docker, Ollama or model is
@@ -85,6 +112,16 @@ projects share the file and never their memory.
 
 ## Update
 
+Installed from GitHub:
+
+```bash
+claude plugin marketplace update szcn           # the catalog: which version is current
+claude plugin update memlayer@szcn              # downloads that version's zip, if it is newer
+```
+
+Updates are not automatic unless you turn auto-update on for the marketplace (`/plugin`,
+Marketplaces). Built from a clone:
+
 ```bash
 python3 scripts/build_plugin.py                 # the new version
 claude plugin update memlayer@szcn
@@ -116,7 +153,9 @@ Deleting the records is a separate step you take yourself: remove the project's 
 
 Not checked: Gatekeeper behaviour when the package arrives through a browser download (a
 quarantine attribute on the bundled interpreter); code signing and notarisation of the package.
-The package was built and run on the machine that built it.
+The package was built and run on the machine that built it. The release zip was loaded there
+with `claude --plugin-dir <zip>` (Claude Code 2.1.358); the install from GitHub is checked
+against each published release.
 
 ## Trying it in isolation
 
@@ -144,4 +183,30 @@ and SHA-256 in `scripts/build_plugin.py`; tests, IDLE, Tk, pip and headers remov
 
 ```bash
 cd dist/szcn/plugins/memlayer && shasum -a 256 -c SHA256SUMS
+python3 scripts/build_plugin.py --verify <plugin folder>     # the same check, any install
 ```
+
+The release zip holds that folder with two differences: its root is the plugin folder itself,
+and the runtime's `bin/python3` and `bin/python` links are left out (a zip extraction may write
+a link as a small text file; the launcher starts `bin/python3.13` directly). `SHA256SUMS` lists
+regular files only, so it matches both forms.
+
+## Releasing a version
+
+For maintainers. The marketplace file pins the zip by SHA-256, so the pin is a commit of its
+own, after the one the package is built from. `BUILD.json` names the last commit that changed
+what goes into the package (the engine, `plugin/`, `LICENSE`, `README.md`, the build script), so
+the pin commit does not change the package, and a rebuild at the tag gives the pinned zip again:
+
+```bash
+# 1. version in src/memlayer/__init__.py and plugin/…/plugin.json, CHANGELOG; commit
+python3 scripts/build_plugin.py --release <folder> --pin    # 2. archives, .sha256, the pin
+claude plugin validate --strict . && git commit .claude-plugin/marketplace.json   # 3.
+# 4. tag v<version> on that commit, push, attach the four files in <folder> to the release
+```
+
+`--release` writes `memlayer-<version>-macos-arm64.zip` (what the marketplace installs) and
+`memlayer-<version>-macos-arm64.tar.gz` (the `szcn/` folder), each with a `.sha256`. Built from
+a clean commit, both are repeatable byte for byte on one machine. The install from GitHub works
+once the release with exactly that zip is published; until then `/plugin install` ends in a
+download error.

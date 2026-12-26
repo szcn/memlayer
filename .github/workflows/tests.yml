@@ -1,0 +1,51 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    # macOS is the supported platform and must pass. Linux is run for information only: the
+    # suite has not been verified there yet, so a failure does not fail the workflow.
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+        python: ['3.9', '3.13']
+        experimental: [false]
+        include:
+          - os: ubuntu-latest
+            python: '3.9'
+            experimental: true
+          - os: ubuntu-latest
+            python: '3.13'
+            experimental: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Tests
+        run: uv run --python ${{ matrix.python }} --group dev pytest
+
+  lint:
+    name: ruff
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Lint
+        run: uv run --python 3.13 --group dev ruff check .
+      - name: Format
+        run: uv run --python 3.13 --group dev ruff format --check .

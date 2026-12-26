@@ -6,10 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
+### Added
+
+- Install from GitHub: the repository is a Claude Code marketplace
+  (`.claude-plugin/marketplace.json`, name `szcn`). `/plugin install memlayer --marketplace
+  szcn/memlayer` downloads the release zip for macOS on Apple Silicon, pinned by SHA-256; no
+  clone and no build.
+- `scripts/build_plugin.py --release DIR [--pin]`: writes the release archives
+  (`memlayer-<version>-macos-arm64.zip` and `.tar.gz`, each with a `.sha256`), repeatable from a
+  clean commit, and pins the zip in the marketplace file.
+
 ### Changed
 
+- The launcher starts the bundled interpreter by its versioned file (`bin/python3.13`), so a
+  package unpacked from a zip, which has no `python3` link, runs on its own runtime.
 - README Quick start: each option is a collapsible box (closed by default) with numbered,
-  copyable steps under the overview diagram.
+  copyable steps under the overview diagram; option A is the install from GitHub.
 - README hero: a cache-TTL example on top, a second diagram for a decision that changes
   mid-day and is pushed once to the session still coding; the refund example moved into a
   collapsible box.
@@ -40,5 +54,6 @@ First public release.
 - Benchmarks: LongMemEval_S end-to-end and retrieval, a coding recall trial, and a labelled
   synthetic set (`bench/`, `docs/benchmark*.md`).
 
-[Unreleased]: https://github.com/szcn/memlayer/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/szcn/memlayer/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/szcn/memlayer/releases/tag/v0.3.0
 [0.2.0]: https://github.com/szcn/memlayer/releases/tag/v0.2.0

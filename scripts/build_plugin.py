@@ -2,6 +2,7 @@
 """Build the Memlayer Claude Code plugin and its local marketplace.
 
     python3 scripts/build_plugin.py [--out dist] [--no-runtime] [--runtime-tarball FILE]
+    python3 scripts/build_plugin.py --release DIR [--pin]      # … and the release archives
 
 Writes ``<out>/szcn/`` — a marketplace folder (``.claude-plugin/marketplace.json``) holding
 ``plugins/memlayer/``: the manifest, hooks, the thirteen command skills, the launcher
@@ -10,6 +11,13 @@ Writes ``<out>/szcn/`` — a marketplace folder (``.claude-plugin/marketplace.js
 SHA-256). Nothing is installed on this machine and nothing outside ``<out>`` and the download
 cache is written.
 
+``--release DIR`` also writes the two release archives and their ``.sha256`` files into ``DIR``:
+``memlayer-<version>-macos-arm64.zip`` (the plugin folder itself; the file the repository's
+``.claude-plugin/marketplace.json`` points at, which is how ``/plugin install`` gets the package
+from GitHub) and ``memlayer-<version>-macos-arm64.tar.gz`` (the marketplace folder ``szcn/``, for
+an install from a local path). ``--pin`` then writes the zip's address and SHA-256 into that
+marketplace file; commit it and attach exactly these archives to the release ``v<version>``.
+
 The runtime is for macOS on Apple Silicon only. Other platforms get no bundled runtime from this
 script (``--no-runtime`` builds that slim package); they are not tested and not supported.
 """
@@ -17,19 +25,29 @@ script (``--no-runtime`` builds that slim package); they are not tested and not 
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
+import io
 import json
 import shutil
+import stat
 import subprocess
 import sys
 import tarfile
 import time
 import urllib.request
+import zipfile
+from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SRC = REPO / "src" / "memlayer"
 TEMPLATE = REPO / "plugin"
+CATALOG = REPO / ".claude-plugin" / "marketplace.json"  # what `marketplace add szcn/memlayer` reads
+RELEASES = "https://github.com/szcn/memlayer/releases/download"
+PLATFORM = "macos-arm64"
+# what a package is made from; a commit that changes none of it leaves the package as it was
+PACKAGED = ("src/memlayer", "plugin", "LICENSE", "README.md", "scripts/build_plugin.py")
 
 RUNTIME = {
     "name": "CPython (python-build-standalone, install_only_stripped)",
@@ -218,13 +236,13 @@ def copy_tracked(src: Path, dst: Path) -> list[str]:
 
 
 def source_time() -> tuple[str, str, bool]:
-    """(commit, its time, is the packaged source exactly that commit). The build stamp is the
-    commit's time, not the clock's: the same commit gives the same package, byte for byte."""
-    commit = _git("rev-parse", "HEAD").strip()
-    stamp = _git("show", "-s", "--format=%cI", "HEAD").strip()
-    dirty = bool(
-        _git("status", "--porcelain", "--", "src/memlayer", "plugin", "LICENSE", "README.md")
-    )
+    """(commit, its time, is the packaged source exactly that commit). The commit is the last one
+    that changed what goes into the package, and the build stamp is its time, not the clock's:
+    the same source gives the same package, byte for byte, also from a later commit that only
+    touched something else (the marketplace file that pins a release, a test, a document)."""
+    commit = _git("log", "-1", "--format=%H", "--", *PACKAGED).strip()
+    stamp = _git("log", "-1", "--format=%cI", "--", *PACKAGED).strip()
+    dirty = bool(_git("status", "--porcelain", "--", *PACKAGED))
     return commit, stamp, bool(commit) and not dirty
 
 
@@ -247,6 +265,96 @@ def verify(plugin: Path) -> list[str]:
         if p.is_file() and not p.is_symlink() and rel != "SHA256SUMS" and rel not in listed:
             bad.append(f"not listed: {rel}")
     return bad
+
+
+def archive_names(ver: str) -> tuple[str, str]:
+    return f"memlayer-{ver}-{PLATFORM}.zip", f"memlayer-{ver}-{PLATFORM}.tar.gz"
+
+
+def archive_url(ver: str) -> str:
+    return f"{RELEASES}/v{ver}/{archive_names(ver)[0]}"
+
+
+def _stamp(plugin: Path) -> float:
+    """One time for every archive member: the build's own (the commit's, for an exact build)."""
+    built = json.loads((plugin / "BUILD.json").read_text(encoding="utf-8"))["built"]
+    return datetime.fromisoformat(built.replace("Z", "+00:00")).timestamp()
+
+
+def _mode(p: Path) -> int:
+    return 0o755 if p.is_dir() or p.stat().st_mode & 0o111 else 0o644
+
+
+def write_zip(plugin: Path, dest: Path) -> None:
+    """The plugin folder as a zip, its root at the top of the archive. Regular files and folders
+    only, each with its mode: a zip extraction keeps the executable bit but may write a link as a
+    small text file, so the runtime's ``python3`` links are left out (the launcher starts the
+    versioned file they point to). Same input, same bytes: sorted, one time stamp."""
+    when = time.gmtime(max(_stamp(plugin), 315532800))[:6]  # zip knows no year before 1980
+    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for p in sorted(plugin.rglob("*"), key=lambda q: q.relative_to(plugin).as_posix()):
+            if p.is_symlink():
+                continue
+            rel = p.relative_to(plugin).as_posix()
+            info = zipfile.ZipInfo(rel + "/" if p.is_dir() else rel, date_time=when)
+            info.create_system = 3  # unix: the mode below is read
+            kind = stat.S_IFDIR if p.is_dir() else stat.S_IFREG
+            info.external_attr = (kind | _mode(p)) << 16 | (0x10 if p.is_dir() else 0)
+            if p.is_dir():
+                zf.writestr(info, b"")
+            else:
+                info.compress_type = zipfile.ZIP_DEFLATED
+                zf.writestr(info, p.read_bytes(), compresslevel=9)
+
+
+def write_tar(market: Path, dest: Path) -> None:
+    """The marketplace folder as ``szcn/…`` in a gzipped tar, links kept. Same input, same bytes."""
+    when = int(_stamp(market / "plugins" / "memlayer"))
+
+    def plain(ti: tarfile.TarInfo) -> tarfile.TarInfo:
+        ti.uid = ti.gid = 0
+        ti.uname = ti.gname = ""
+        ti.mtime = when
+        if not ti.issym():
+            ti.mode = 0o755 if ti.isdir() or ti.mode & 0o111 else 0o644
+        return ti
+
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w", format=tarfile.PAX_FORMAT) as tf:
+        tf.add(market, arcname=market.name, recursive=False, filter=plain)
+        for p in sorted(market.rglob("*"), key=lambda q: q.relative_to(market).as_posix()):
+            arc = f"{market.name}/{p.relative_to(market).as_posix()}"
+            tf.add(p, arcname=arc, recursive=False, filter=plain)
+    with dest.open("wb") as fh, gzip.GzipFile(fileobj=fh, mode="wb", mtime=when, filename="") as gz:
+        gz.write(buf.getvalue())
+
+
+def release(market: Path, dest: Path) -> dict[str, str]:
+    """Write both archives and a ``.sha256`` beside each (``shasum -a 256 -c`` reads it)."""
+    plugin = market / "plugins" / "memlayer"
+    ver = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    zip_name, tar_name = archive_names(ver["version"])
+    dest.mkdir(parents=True, exist_ok=True)
+    write_zip(plugin, dest / zip_name)
+    write_tar(market, dest / tar_name)
+    digests = {}
+    for name in (zip_name, tar_name):
+        digests[name] = sha256(dest / name)
+        (dest / (name + ".sha256")).write_text(f"{digests[name]}  {name}\n", encoding="utf-8")
+        print(f"wrote {dest / name} — {(dest / name).stat().st_size / 1e6:.1f} MB")
+        print(f"  sha256 {digests[name]}")
+    return digests
+
+
+def pin(ver: str, digest: str) -> None:
+    """Point the repository's marketplace file at this version's zip, by address and SHA-256."""
+    data = json.loads(CATALOG.read_text(encoding="utf-8"))
+    for entry in data["plugins"]:
+        if entry["name"] == "memlayer":
+            entry["version"] = ver
+            entry["source"] = {"source": "archive", "url": archive_url(ver), "sha256": digest}
+    CATALOG.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"pinned {CATALOG.relative_to(REPO)} to {archive_url(ver)}")
 
 
 def build(out: Path, with_runtime: bool, tarball: Path | None, cache: Path) -> Path:
@@ -306,12 +414,26 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--verify", type=Path, metavar="PLUGIN_DIR", help="check a built package; build nothing"
     )
+    ap.add_argument(
+        "--release", type=Path, metavar="DIR", help="also write the release archives into DIR"
+    )
+    ap.add_argument(
+        "--pin",
+        action="store_true",
+        help="with --release: write the zip's address and SHA-256 into .claude-plugin/",
+    )
     x = ap.parse_args(argv)
+    if x.pin and (not x.release or x.no_runtime):
+        ap.error("--pin goes with --release and a package that has its runtime")
     if x.verify:
         bad = verify(x.verify.resolve())
         print("\n".join(bad) if bad else f"{x.verify}: every file matches SHA256SUMS")
         return 1 if bad else 0
-    build(x.out.resolve(), not x.no_runtime, x.runtime_tarball, x.cache.resolve())
+    market = build(x.out.resolve(), not x.no_runtime, x.runtime_tarball, x.cache.resolve())
+    if x.release:
+        digests = release(market, x.release.resolve())
+        if x.pin:
+            pin(version(), digests[archive_names(version())[0]])
     return 0
 
 
