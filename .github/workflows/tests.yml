@@ -41,7 +41,7 @@ jobs:
 
   lint:
     name: ruff
-    runs-on: macos-latest
+    runs-on: ubuntu-latest  # ruff gives the same answer on any OS; macOS runners can queue long
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
