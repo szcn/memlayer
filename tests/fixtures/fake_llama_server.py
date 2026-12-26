@@ -10,6 +10,7 @@ FAKE_RERANK_START_SLEEP delays the start, FAKE_RERANK_DIE ends the process mid-a
 import json
 import os
 import re
+import socketserver
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -17,6 +18,15 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 def words(t):
     return set(re.findall(r"\w+", t.lower()))
+
+
+class LoopbackServer(HTTPServer):
+    """HTTPServer without its reverse name lookup of the address (``getfqdn``): on some macOS
+    Pythons that goes to mDNS and hangs, and the port is not listening until it returns."""
+
+    def server_bind(self):
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
 
 class H(BaseHTTPRequestHandler):
@@ -64,4 +74,4 @@ if os.environ.get("FAKE_RERANK_NO_START"):
 time.sleep(float(os.environ.get("FAKE_RERANK_START_SLEEP") or 0))  # a model that loads slowly
 port = int(sys.argv[sys.argv.index("--port") + 1])
 assert sys.argv[sys.argv.index("--host") + 1] == "127.0.0.1"
-HTTPServer(("127.0.0.1", port), H).serve_forever()
+LoopbackServer(("127.0.0.1", port), H).serve_forever()

@@ -58,6 +58,43 @@ def _calls(log: Path) -> list[dict]:
     return [json.loads(ln) for ln in log.read_text().splitlines()]
 
 
+def test_the_stand_in_answers_without_a_reverse_name_lookup(tmp_path: Path) -> None:
+    """A loopback server never asks the name of 127.0.0.1: on some macOS Pythons that lookup
+    goes to mDNS and hangs, and the stand-in then never answers its health check."""
+    import socket
+    import subprocess
+    import sys
+    import urllib.request
+
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    hang = (
+        "import socket, sys, time, runpy\n"
+        "def _hang(*a, **k):\n"
+        "    time.sleep(60)\n"
+        "socket.gethostbyaddr = _hang\n"
+        "socket.getfqdn = _hang\n"
+        f"sys.argv = [{str(FAKE)!r}, '--host', '127.0.0.1', '--port', '{port}']\n"
+        f"runpy.run_path({str(FAKE)!r}, run_name='__main__')\n"
+    )
+    p = subprocess.Popen([sys.executable, "-I", "-c", hang], cwd=tmp_path)  # noqa: S603
+    try:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        ok = False
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not ok:
+            try:
+                with opener.open(f"http://127.0.0.1:{port}/health", timeout=0.5) as r:
+                    ok = r.status == 200
+            except OSError:
+                time.sleep(0.1)
+        assert ok, "the stand-in did not answer while the name lookup hangs"
+    finally:
+        p.kill()
+        p.wait(timeout=10)
+
+
 # ---------------------------------------------------------------- the preference
 def test_standard_is_the_default_and_the_three_are_told_apart(proj: Path) -> None:
     assert retrieval.preferred() == ("standard", "default")
@@ -570,6 +607,7 @@ def test_loopback_calls_do_not_go_through_a_proxy(
     fake_reranker: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """With http_proxy set, the query and the passages still go only to the helper."""
+    import socketserver
     import threading
     from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -589,7 +627,12 @@ def test_loopback_calls_do_not_go_through_a_proxy(
 
         do_GET = do_POST = _any  # noqa: N815
 
-    srv = HTTPServer(("127.0.0.1", 0), Proxy)
+    class Loopback(HTTPServer):
+        def server_bind(self) -> None:  # no reverse name lookup of 127.0.0.1 (see above)
+            socketserver.TCPServer.server_bind(self)
+            self.server_name, self.server_port = self.server_address[:2]
+
+    srv = Loopback(("127.0.0.1", 0), Proxy)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         for k in ("http_proxy", "HTTP_PROXY", "all_proxy"):
