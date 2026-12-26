@@ -82,6 +82,22 @@ def _no_memlayer_env(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture(autouse=True)
+def _no_real_embedding_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
+    """No test meets the embedding runtime of the machine it runs on: a laptop with one running
+    and a CI runner without one must give the same results. Its address is a closed port, and
+    the model list a status view looks at is a stand-in that has the configured models (a test
+    of a runtime that is down or lacks a model sets its own)."""
+    from memlayer import memory, retrieval
+
+    monkeypatch.setattr(memory, "OLLAMA_URL", "http://127.0.0.1:9/api/embed")
+    monkeypatch.setattr(
+        retrieval,
+        "runtime_models",
+        lambda timeout=1.0: [memory.embed_model(memory.MAIN), memory.embed_model(memory.DOCS)],
+    )
+
+
+@pytest.fixture(autouse=True)
 def _own_model_cache(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch):  # noqa: ANN201
     """No test reads the user's real model cache or meets a reranker helper they started: the
     cache (and the helper's state beside it) is a folder of this test's own."""
